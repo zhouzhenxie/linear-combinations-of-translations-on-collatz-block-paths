@@ -1,0 +1,131 @@
+\section{A constant positive translation on a whole window}
+\label{sec:force}
+
+We now take the increments at \(L,\ldots,L+h-1\) with
+\(L\ge1\) and \(h\ge0\). The goal is to limit the largest index
+used. First we annihilate the increments while preserving a
+nonzero slope sum. We then impose \(X(z)=0\) and control the
+size and sign of the common translation.
+
+\subsection{Local cancellation with a surviving slope}
+
+On a terminal word of length at least \(D+h-1\),
+use local indices \(j\) for this paragraph and the next lemma.
+Write \(\epsilon_j=1\) for \(B\) and \(0\) for \(A\), and put
+\[
+ R_{r,j}=s^{\epsilon_j+\cdots+\epsilon_{j+r-1}}
+               (195+16\epsilon_{j+r}),\qquad
+ V_j=\lambda^j s^{-(\epsilon_0+\cdots+\epsilon_{j-1})}.
+\]
+Thus \(V_j\) is the slope of the first \(j\) terminal letters.
+For \(h=0\) there are no \(R\)-rows to impose.
+
+\begin{lemma}\label{lem:force-kernel}
+Let \(H=\max(32,h)\), \(D=2H\). There exists
+\(f\in\mathbb Z^D\), \(\|f\|_\infty<2^{2H}\), such that
+\[
+     \sum_{j<D} f_j R_{r,j}=0\quad(0\le r<h),\qquad
+     \left|\sum_{j<D} f_j V_j\right|\ge 2^{-14H}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use just the first \(D+h-1\) letters, padding on the right
+with \(H-h\) copies of \(A\) to obtain all \(H\) rows. The \(V_j\) for \(j<D\)
+are unaffected. The entries of row \(r\) multiplied by \(3^r\)
+are integers in \([0,211\cdot 3^r]\). The \(2^{4H^2}\) input
+vectors with digits in \([0,2^{2H})\) have at most
+\[
+ \prod_{r<H}(212D\,2^{2H}3^r)
+     \le 2^{(2+1/2+(\lgx 3)/2)H^2}<2^{4H^2}
+\]
+images, since \(424H\le2^{H/2}\) for \(H\ge32\).
+Take a nonzero difference \(f\) killing all the rows.
+Choose such an \(f\) with the least possible last nonzero index
+\(d-1\) under the given coefficient bound.
+
+Suppose \(\sum_{j<d}f_jV_j=0\), necessarily \(d\ge2\).
+Set \(p_j=81\cdot 3^{\epsilon_j}\),
+\(q_j=64\cdot 2^{\epsilon_j}\).
+As \(V_{j+1}/V_j=p_j/q_j\), we have an integral expression
+\[
+  f=\sum_{j<d-1} k_j(-p_j{\bf e}_j+q_j{\bf e}_{j+1}).
+\]
+Indeed all \(V_j\) for \(j>0\) are divisible by \(p_0\) in
+\(\mathbb Z[1/2]\), so \(p_0\mid f_0\). Subtract the corresponding
+edge and divide the remaining slope equation by \(V_1\).
+Iteration proves the assertion, including the last coordinate.
+The coefficient recursion gives
+\[
+ p_j|k_j|\le \|f\|_\infty+(64/81)p_{j-1}|k_{j-1}|
+        \le (81/17)\|f\|_\infty ,
+\]
+with the previous term zero at \(j=0\).
+Then \(g_j=p_j k_j/81\) for \(j<d-1\) is a nonzero integer
+vector of norm at most \(\|f\|_\infty/17\).
+
+Let \(W_r=\sum_{j<d-1}g_jR_{r,j}\) for \(0\le r\le H\).
+These entries are available even at \(r=H\) since one column
+has been removed. From \(R_{r+1,j}=s^{\epsilon_j}R_{r,j+1}\)
+and \(q_js^{-\epsilon_j}=p_j/\lambda\), each row equation for
+\(f\) reads \(W_{r+1}=\lambda W_r\).
+The integer \(W_0\) is divisible by \(2^{6H}\), as
+\(W_H=(81/64)^H W_0\) has odd denominator. But
+\(|W_0|\le211D\,2^{2H}<2^{6H}\). Thus all \(W_r=0\).
+Padding \(g\) with zeros contradicts minimality of \(d\).
+The surviving slope has denominator dividing \(2^{7(D-1)}\),
+which gives the claimed lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:force-move}
+Let \(H,D\) be as above. If the path has at least
+\(a+D-1+L+h\) blocks, there is an integer vector \(v\) supported
+in \([a,a+D)\) with \(\|v\|_\infty<2^{6H}\) such that
+\begin{gather*}
+ U_{L+r}(v)=U\quad(0\le r\le h),\qquad |U|<2^{7H},\\
+ 2^{-14H}\le \sigma:=F(v)/S_a<2^{9H},\quad 2^{14H}\sigma\in\mathbb Z .
+\end{gather*}
+For fixed \(a,h\) on a given path, one can choose \(v\) as a function
+only of the \(D+h-1\) letters beginning at \(L+a\).
+If \(x_a\ge2^{22H}\), then in addition
+\[
+           2^{-15H}x_a\le X(v)<2^{9H}x_a .
+\]
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:force-kernel} to the factor at \(a+L\).
+For each possible factor fix one choice of \(f\) with
+\(\sum_j f_j V_j>0\), changing sign if necessary.
+Write \(B_i=b_{i+L}-b_i\) and let \(m,M\) be the minimum
+and maximum over \(a\le i<a+D\). Since consecutive counts
+differ by at most one, \(M-m<D\). For \(i=a+j\), put
+\[
+ v_i=f_j3^{B_i-m}2^{M-B_i},\qquad \Phi=2^M/3^m .
+\]
+These coefficients depend on the counts only through
+\[
+ B_{a+j}-B_a=(b_{L+a+j}-b_{L+a})-(b_{a+j}-b_a),
+\]
+which proves the claimed dependence on the factor.
+We have \(s^{B_i}v_i=\Phi f_j\) and
+\(\|v\|_\infty<2^{2H}3^{2H}<2^{6H}\).
+The consecutive differences of \(C_i(L+r)\) are
+\(\lambda^{-L-r}s^{B_i}R_{r,j}/243\), proving constancy.
+Also \(S_{[a,a+j)}=s^{B_{a+j}-B_a}V_j\), so
+\[
+ \sigma=\Phi s^{-B_a}\sum_j f_jV_j\ge 2^{-14H},
+ \qquad \Phi s^{-B_a}=2^{M-B_a}3^{B_a-m}\ge1.
+\]
+The local slopes have denominators dividing \(2^{7(D-1)}\).
+The bounds on \(\sigma, |U|, |X(v)|\) from above follow from
+\(S_{[a,a+j)}\le 2^j\), \(C_i(k)\le4\), and \(x_{a+j}\le2^jx_a\).
+
+Finally \(x_{a+j}=S_{[a,a+j)}(x_a+C_a(j))\), whence
+\[
+ |X(v)-x_a\sigma|\le 4D\,\|v\|_\infty 2^{2H}<2^{15H/2}.
+\]
+Here \(4D\le2^{H/4}\) and \(3^{2H}<2^{13H/4}\).
+For \(x_a\ge2^{22H}\) this error is at most half of
+\(2^{-14H}x_a\), proving the lower bound.
+\end{proof}

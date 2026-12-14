@@ -1,0 +1,54 @@
+check_kernels.py
+kernel compression on legal paths 252
+two distinct vectors at equal totals 120
+threshold words and recurrent cases 1096 16
+PASS
+check_ladder.py
+single: M=1 D=512 lengths=(9,) bits(x0)=3389 scan=++-- relations=2 nnz(z)=4
+double-base: M=2 D=1024 lengths=(21,) bits(x0)=6788 scan=++-- relations=2 nnz(z)=4
+adjacent: M=1 D=4096 lengths=(11, 12) bits(x0)=26724 scan=+++-- relations=2 nnz(z)=5
+gapped: M=1 D=4096 lengths=(7, 29) bits(x0)=26826 scan=+++-- relations=2 nnz(z)=5
+rank-two: M=1 D=4096 lengths=(3, 4) bits(x0)=26665 scan=++--- relations=3 nnz(z)=4
+Scaled control: D=4096 scan=++--- all 3 slopes zero (no Bezout step)
+delayed: M=1 D=4096 lengths=(3, 4) bits(x0)=26666 scan=++-+- relations=2 nnz(z)=4
+Section 3: 7 legal ladders, 16 relations, 10 final prescribed increments
+Lemmas 4.1-4.2: 2 supplied mixed-word kernels, H=h=32, 33 lengths per move
+Scaled auxiliary assembly: K=32 L=89 h=4 t=3 nnz(z)=12
+PASS: finite arithmetic only. No final translation size or sign test.
+check_lengths.py
+legal shifted edge and slope cancellation checks (180, 36)
+legal sparse interpolation checks 78
+PASS
+check_lower.py
+lower density constants and variable cutoffs 4095
+PASS
+check_onebreak.py
+PASS: 189 words, 567 legal starts, 45 words with 0 < U < 1
+h=1 witness [-6561, 5265, 6416, -5120]
+check_partition.py
+6177 partition stress tests passed, largest total backward shift 99
+check_prefixmass.py
+Distinct pairs, coincidences, ternary ties 250272 1728 13090
+Restricted bases and independent interval choices 6264 7174
+Rounding and minor bounds k=2,...,100
+Converted affine observations and zero boundary sums 6912 256
+Composition and grid estimates m=2,...,9, M=0,...,20
+check_primecost.py
+Unimodular star extensions 4052
+Node pairs, empty-word pairs, merged labels 10637 1060 88
+Scale inequalities D=2,...,100
+Source comparisons and copies 11200 702
+Integral shifted target images and suffixes 4347 8817
+check_random.py
+Exact initial/terminal row tests 12800
+B probability 1/2 full-rank legal witnesses 10 of 10
+B probability 1/3 full-rank legal witnesses 8 of 10
+check_repeat.py
+Terminal transport checks, zero boundary, degenerate 6096 2032 2032
+Lengths in one exact nonzero group 54
+Simultaneous group-count inequalities 9801
+check_same.py
+legal sparse vectors 16 prescribed equalities 64
+PASS
+check_windows.py
+PASS: constant inequalities, 10000 Bezout pairs, 24 legal paths, 48 windows

@@ -1,0 +1,111 @@
+\subsection{A zero boundary sum at every sufficiently large length}
+\label{sec:allengths}
+We use three disjoint intervals of starting positions. The first
+two give a correction of zero slope and nonzero boundary sum.
+The first and third give a small positive slope.
+
+\begin{theorem}\label{thm:allengths}
+Let \(L\ge1\), \(h\ge0\) be integers. Set
+\[
+    K=\max\{1024,8h,\lceil64\lgx(x_0+4)\rceil\}.
+\]
+Assume \(L\ge2400K\) and the positive path is legal through
+boundary \(L+h+32K\). There is an integer vector \(z\)
+supported in \([0,32K)\), with at most \(6\max(32,h)\) nonzero
+entries, such that
+\[
+  X(z)=0,\qquad
+  \sum_i z_i C_i(L+r)=u\quad(0\le r\le h),\qquad
+  2^{-225K}<u<2^{-34K},\qquad
+  \|z\|_\infty<2^{507K}.
+\]
+In particular, on a fixed infinite positive path this holds at
+every sufficiently large length for all \(h\le L/19200\).
+For \(h=o(L)\), both the support size and the coefficient bit
+lengths are \(O_{x_0}(h+1)\). For fixed \(h\), both bounds
+are independent of \(L\).
+\end{theorem}
+
+\begin{proof}
+\emph{A construction for three intervals.}
+Put \(H=\max(32,h)\). We first work with general integer offsets
+\(A,B\) satisfying
+\[
+ A\ge72\max\{H,\lgx(x_0+4)\},\qquad B\ge3A,
+\]
+assuming the path is available through \(L+B+2H+h-1\).
+Use Lemma~\ref{lem:force-move} at \(j=0,A,B\), writing
+\(v_j\) for the three vectors, \(X_j=X(v_j)\), and
+\(F_j=F(v_j)=S_j\sigma_j\).
+We show that a vector \(z\) supported on these three intervals,
+depending on \(L\) only through the three factors in the lemma,
+can be chosen with
+\begin{equation}\label{eq:three-window}
+\begin{aligned}
+ X(z)&=0,\qquad U_{L+r}(z)=U_L(z)\quad(0\le r\le h),\\
+ 2^{-7(B+2H)}&\le F(z)<2^{10A-6B},\qquad
+ \|z\|_\infty<2^{10B+9A+1}.
+\end{aligned}
+\end{equation}
+Indeed put \(m=A/72\). The lemma and \(x_i\le 2^ix_0\) give
+\[
+ |X_j|<2^{j+10m},\qquad 0<F_j<2^{j+9H},\qquad
+ -14H\le v_2(\sigma_j)\le23H .
+\]
+The last bounds follow from \(0<2^{14H}\sigma_j<2^{23H}\) being
+integral. Since \(x_A\ge\lambda^A>2^{22H}\), we have \(X_A>0\).
+Now
+\[
+ v_2(X_A/F_A)\ge6A-23H.
+\]
+If \(X_0\ne0\), then \(v_2(X_0/F_0)\le10m+14H<6A-23H\).
+In either case the two ratios are distinct. Thus
+\[
+ w=\pm2^{7(A+2H)}(F_Av_0-F_0v_A)
+\]
+is integral with \(F(w)=0\), and we can choose the sign for
+\(X(w)>0\). The denominator is cleared because all slopes
+through index \(A+2H\) have denominator dividing \(2^{7(A+2H)}\).
+The displayed bounds and \(\|v_j\|_\infty<2^{6H}\) give
+\[
+ \max\{X(w),\|w\|_\infty\}<2^{8A+34m}<2^{9A}.
+\]
+
+Next put \(Q=2^{7(B+2H)}\), \(a=QF_0\), \(b=QF_B\) and
+\(\gamma=\gcd(a,b)/Q\). These positive integers \(a,b\)
+are less than \(2^{8B+23H}\). The odd part of their gcd
+divides the odd part of \(2^{14H}\sigma_0\), and
+\(v_2(\gamma)\le v_2(F_B)\le-6B+23H\). Consequently
+\[
+  Q^{-1}\le\gamma\le2^{-6B+46H}.
+\]
+Choose integers \(p,q\) with \(pa+qb=\gcd(a,b)\),
+\(|p|\le b\), \(|q|\le a\). For instance take the least
+nonnegative solution for \(p\) modulo \(b/\gcd(a,b)\).
+Then \(v=pv_0+qv_B\) satisfies
+\[
+ F(v)=\gamma,\qquad \|v\|_\infty<2^{9B},\qquad |X(v)|<2^{10B},
+\]
+using \(8B+23H+6H+1<9B\) and \(9B+23H+10m+1<10B\).
+Taking \(z=X(w)v-X(v)w\) proves \eqref{eq:three-window},
+since \(F(z)=X(w)\gamma\) and \(46H<A\). Every choice can be
+fixed once the three local vectors are specified.
+
+\emph{Specializing the offsets.}
+Take \(A=9K\), \(B=32K-2H\). Then \(H\le K/8\) and the
+hypotheses on the offsets and path hold. The three intervals
+are contained in \([0,32K)\). We obtain
+\[
+ \|z\|_\infty<2^{401K+1}<2^{507K},\qquad
+ 2^{-224K}\le F(z)<2^{-102K+12H}<2^{-35K}.
+\]
+Finally \eqref{eq:interpolate-total} gives
+\[
+ u=m_Lx_LF(z)+m_LH_L(z).
+\]
+Here \(1\le m_Lx_L\le x_0+4\le2^{K/64}\),
+\(|H_L(z)|\le4(32K)2^{32K}2^{507K}<2^{540K}\), and
+\(m_L\le\lambda^{-L}<2^{-800K}\) since \(\lambda^3>2\).
+Thus \(2^{-224K}-2^{-260K}<u<2^{-35K+K/64}+2^{-260K}\),
+as required.
+\end{proof}

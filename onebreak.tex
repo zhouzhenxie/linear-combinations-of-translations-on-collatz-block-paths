@@ -1,0 +1,93 @@
+\subsection{An exact finite example at linear window width}
+\label{sec:one-break}
+
+\begin{proposition}\label{prop:one-break}
+For every \(h\ge1\), \(L\ge18h+14\), and every positive legal
+realization of
+\[
+                         A^{L+h} B A^{h+1},
+\]
+one has \(d_{\mathbb R}(L,h)=h\) and \(d_+(L,h)=h+2\).
+The latter minimum is attained with \(F(z)=0\) and
+\(\|z\|_\infty<2^{7h+9}\). Conversely, if
+\(L\ge1\) and \(\lambda^L\le 64^h/3\), then \(d_+(L,h)=\infty\)
+on the indicated finite word with this value of \(L\). Thus the least positive length \(L\) permitting
+a positive target in this family is \(6h/\lgx\lambda+O(1)\).
+\end{proposition}
+
+\begin{proof}
+In the notation of \eqref{eq:finite-edge}, the terminal entries
+\(a'_j\) are \(195,211,130\) according as \(j<h\), \(j=h\),
+or \(j>h\). By \eqref{eq:incr}, on the first \(h\) columns
+the increment matrix, up to row scaling, is
+\((a'_{r+i})_{0\le r,i<h}\).
+Subtract its first row from the others and expand in the
+first column. The remaining matrix has anti-diagonal \(16\)
+and zeros above it, giving determinant of absolute value
+\(195\cdot16^{h-1}\) for the original matrix.
+The next column supplies a dependence, proving the real minimum.
+
+Suppose an integer vector on \([0,h+1]\) gives constancy and
+\(X(z)=0\). Write \(S=\sum_i z_i\) and
+\(T_j=\sum_{i\ge j}z_i\). The increment equations read
+\[
+          16T_j-81T_{j+1}=-195S\qquad(1\le j\le h).
+\]
+If \(S=0\) all tails have the same weak sign.
+Since \(X(z)=x_0S+\sum_{j=1}^{h+1}(x_j-x_{j-1})T_j=0\),
+they all vanish. Otherwise change the overall sign to make
+\(S>0\). If \(T_{h+1}\le0\), the equations give
+\(T_j\le-195S/16\) for \(1\le j\le h\), whence
+\[
+    X(z)\le S\big(x_0-(195/16)(x_1-x_0)\big)<0
+\]
+by \(x_1-x_0\ge(17/64)x_0\). Thus \(z_{h+1}>0\).
+At length \(L\) only the last start includes the letter \(B\),
+as its final letter. For the chosen sign,
+\[
+     U_L(z)=\tfrac{65}{17}(1-\lambda^{-L})S
+                   +\tfrac1{12}\lambda^{-L} z_{h+1}>1,
+\]
+using \(S\ge1\) and \(L\ge2\). Either sign excludes the target
+interval, proving the integral lower bound.
+
+For the upper bound put \(d_{-1}=0\) and
+\[
+ d_i=-81^{h-i}64^i\sum_{j=0}^i4^{-j}\in\mathbb Z
+ \quad(0\le i\le h),\qquad
+ z=\sum_{i=0}^h d_i\big(E(i+1)-E(i)\big).
+\]
+These edges all have boundary sum \(65\) and zero slope sum.
+The difference \(a'_{j+1}-a'_j\) equals \(16\) at \(j=h-1\),
+\(-81\) at \(j=h\), and zero elsewhere.
+For \(0\le i\le h\), direct subtraction gives
+\(16d_{i-1}-81d_i=81\cdot64^h\lambda^{h-i}\).
+Since \(w_i=1/3\) on the edges used, \eqref{eq:finite-edge} yields
+\[
+ U_{L+r}(z)=\frac{m_L\lambda^{-r}}3
+     (16d_{h-r-1}-81d_{h-r})
+           =27\cdot64^h\lambda^{-L}\qquad(0\le r\le h).
+\]
+The value lies in \((0,1)\) whenever \(\lambda^L>27\cdot64^h\)
+and \(L\ge2\), in particular for \(L\ge18h+14\)
+since \(\lambda^{18}>64\) and \(\lambda^{14}>27\).
+Also \(\|z\|_\infty\le 2(81+64)\max_i|d_i|<2^{7h+9}\).
+
+Conversely, at length \(L\) every factor contains at most one \(B\).
+Thus \(3^{4L+1}U_L(z)\) is integral. When \(X(z)=0\),
+\[
+ U_{L+h}(z)=\sum_i z_i m_{[i,i+L+h)} x_{i+L+h}
+\]
+has binary order at least \(6(L+h)\) if nonzero. A common positive
+value must therefore be at least
+\(2^{6(L+h)}/3^{4L+1}=64^h\lambda^{-L}/3\).
+This proves both the obstruction and the asymptotic assertion.
+\end{proof}
+
+The uniformity in the preceding results has limits. On a word consisting
+entirely of \(B\)'s the translations at any one length are identical,
+and their increments are strictly positive. Cancelling even one
+increment forces \(\sum_i z_i=0\), hence \(U_L(z)=0\).
+Such words have positive realizations of every finite length. In
+particular one cannot remove all restrictions on the initial height
+in a positive-target theorem that is to hold for every word.

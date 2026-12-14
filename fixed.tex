@@ -1,0 +1,45 @@
+\subsection{A vector selected by three short factors}
+\label{sec:fixed-three}
+
+\begin{proposition}\label{prop:fixed-three}
+Fix an infinite positive path and an integer \(h\ge1\).
+Put \(H=\max(32,h)\), \(M=H+\lceil\lgx(x_0+4)\rceil\).
+There is a single integer vector \(z\), supported on the
+three intervals of length \(2H\) starting at
+\(0,100M,1000M\), with \(\|z\|_\infty<2^{11000M}\) and
+\(\sum_i z_i x_i=0\), for which
+\[
+     \sum_i z_i C_i(L+r)=u_L\in(0,1)
+                      \qquad(0\le r\le h)
+\]
+on a set of lengths \(L\) of upper natural density at least
+\(2^{-3(2H+h-1)}\). The values \(u_L\) assume infinitely many
+distinct values. The density estimate is independent of the
+initial height. For \(h=0\) the same bounds with \(H=32\)
+hold at all sufficiently large lengths.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:three-window} with \(A=100M\), \(B=1000M\).
+There are at most \(2^{3(2H+h-1)}\) triples of factors of
+length \(2H+h-1\) at \(L,L+A,L+B\).
+For every initial interval of lengths, a most frequent triple
+occurs at least the reciprocal fraction of the time. Some
+triple is most frequent for infinitely many such intervals,
+giving the stated upper natural density. The same vector \(z\)
+works throughout this class, with
+\[
+ \|z\|_\infty<2^{10900M+1}<2^{11000M},\qquad
+ 0<F(z)<2^{-5000M}<1/(x_0+4).
+\]
+For this fixed vector \eqref{eq:interpolate-total} gives
+\(U_L(z)\to\xi F(z)\) along the entire sequence, since
+\(m_Lx_L=x_0+C_0(L)\) increases to \(\xi\in[x_0,x_0+4]\)
+and \(H_L(z)\) is bounded. Thus discarding finitely many
+lengths ensures \(0<U_L(z)<1\). On the chosen class the
+increments vanish throughout the required window.
+Since \(X(z)=0\), each nonzero \(U_L(z)\) has binary order at
+least \(6L\), so infinitely many distinct values occur.
+For \(h=0\) use the vector obtained for \(h=1\) and the same
+convergence along all lengths.
+\end{proof}

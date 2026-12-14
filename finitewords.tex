@@ -1,0 +1,120 @@
+\section{Finite words without an initial height restriction}
+\subsection{A typical word}
+\label{sec:finite-words}
+
+Choosing a finite word uniformly gives each binary word of the
+specified length the same probability. Every such word has positive
+legal realizations. We prove a bound that holds for \emph{all}
+realizations of each word outside the exceptional set. The measure
+here is on words, so no distribution on initial integers is assumed.
+
+\begin{theorem}\label{thm:typical-window}
+Let \(h,t\ge1\) be integers, put \(n=h+1+t\), and suppose
+\(L\ge36n^2\). For a uniformly chosen word of length \(L+h+n\),
+with probability at least \(1-3\cdot 2^{-t}\) one has
+\[
+      h-t\le d_{\mathbb R}(L,h)\le h,\qquad
+      d_{\mathbb R}(L,h)\le d_+(L,h)\le n .
+\]
+On this event one may use the same integral vector for every positive realization
+of that word, with \(X(z)=F(z)=0\) and \(\|z\|_\infty<2^{12n^2}\).
+Thus for \(t=\lceil\lgx h\rceil\), if \(h\to\infty\) and
+\(h=o(\sqrt L)\), both minima divided
+by \(h\) converge to one in probability.
+\end{theorem}
+
+\begin{proof}
+Write
+\[
+ a_i=s^{b_i}A_i,\qquad
+ a'_i=s^{b_{L+i}-b_L}A_{L+i}.
+\]
+Each sequence is determined by its own letters, starting at
+\(0\) or \(L\) respectively. Given all earlier letters in that
+sequence, the next entry has two distinct equiprobable values.
+In particular each finite prefix determines its letters.
+
+We first bound the probability of a recurrence
+\[
+   \sum_{i=0}^d p_i a'_{r+i}=0\quad(0\le r<m),\qquad p_d\ne0,
+\]
+with real coefficients, where \(1\le d<m\).
+For a given first \(2d\) entries there is at most one possible
+extension to \(m+d\) entries satisfying such a recurrence.
+Indeed extend each candidate indefinitely using its own recurrence.
+Their difference satisfies the product recurrence of degree \(2d\)
+and starts with \(2d\) zeros. Thus the probability is at most
+\(2^{d-m}\). Degree zero is impossible by positivity.
+
+By \eqref{eq:incr}, a nonzero vector with last nonzero index \(d\) and giving
+constancy is equivalent to such a recurrence for \(m=h\), with
+\(p_i=z_i s^{-b_i}\). Summing over \(1\le d<h-t\) bounds the
+probability of \(d_{\mathbb R}(L,h)<h-t\) by \(2^{-t}\).
+The upper bound \(h\) follows from dimension.
+
+Consider the \((h+2)\)-by-\(n\) matrix with rows
+\[
+       (a_i)_{i<n},\qquad (a'_{r+i})_{i<n}\quad(0\le r\le h).
+\]
+A dependence among its terminal rows gives a recurrence with
+\(m=n\) and \(d\le h\), an event of probability less than
+\(2^{h+1-n}=2^{-t}\). Condition on the terminal letters.
+The initial letters are independent of them since \(L\ge n\).
+In a fixed subspace of dimension at most \(h+1\) in
+\(\mathbb R^n\), at most \(h+1\) coordinates are free when read
+from left to right. Indeed retain each coordinate functional
+on the subspace that is independent of the preceding ones.
+The remaining coordinates are forced by earlier values.
+Hence the initial row lies in the span of the terminal rows
+with probability at most \(2^{h+1-n}\).
+The total exceptional probability is at most \(3\cdot2^{-t}\).
+
+For the construction, let \({\bf e}_i\) denote a coordinate unit
+vector and set
+\[
+ E(i)=-81\cdot3^{\epsilon_i}{\bf e}_i
+           +64\cdot2^{\epsilon_i}{\bf e}_{i+1},\qquad
+ w_i=3^{\epsilon_i-1}s^{-b_i}.
+\]
+The affine step and \eqref{eq:incr} give
+\begin{equation}\label{eq:finite-edge}
+ F(E(i))=0,\quad X(E(i))=w_i a_i,\quad
+ Z_{L+r}(E(i))=m_L\lambda^{-r}w_i a'_{r+i}.
+\end{equation}
+For the last identity one can also subtract the two expressions
+for \(x_i+C_i(L+r)\) and \(x_{i+1}+C_{i+1}(L+r)\) after
+transporting to the endpoints and applying the step there.
+
+Choose a nonsingular square submatrix using all \(k=h+2\) rows,
+and multiply it by \(3^{h+n}\) to obtain an integer matrix \(R\).
+Cramer's rule with right side
+\(3^{h+n}64^h(0,1,\lambda,\ldots,\lambda^h)^t\),
+multiplying the solution by \(|\det R|\) and filling unused
+coordinates with zeros, gives integers \(d_i\) with
+\[
+ \sum_{i<n}d_i a_i=0,\qquad
+ \sum_{i<n}d_i a'_{r+i}=64^h|\det R|\lambda^r\quad(0\le r\le h).
+\]
+Since \(3^n/w_i=3^{n+1-b_i-\epsilon_i}2^{b_i}\) is integral,
+we can take
+\[
+ z=\sum_{i<n}(3^n/w_i)d_i E(i),\qquad
+ U_{L+r}(z)=m_L\,3^n64^h|\det R| .
+\]
+Here \(X(z)=F(z)=0\) by \eqref{eq:finite-edge}.
+
+For clarity, the entries of \(R\) are bounded by
+\(211\cdot3^{h+n}<2^{8+4n}\), and the replacement column
+by \(2^{8+4n+7h}\). Thus
+\[
+ \max\{|\det R|,\max_i|d_i|\}
+ \le k!\,2^{k(8+4n)+7h}\le 2^{5n^2+15n}\le2^{10n^2}
+\]
+since \(k\le n\) and \(n\ge3\).
+Using the sharper bound \(k!\,2^{k(8+4n)}\) for \(|\det R|\)
+gives \(3^n64^h|\det R|<2^{5n^2+16n}\le2^{12n^2}\).
+Also \(3^n/w_i\le3^{n+1}\), and each coordinate uses at most
+two edges, so \(\|z\|_\infty<2^{10n^2+2n+11}\le2^{12n^2}\).
+As \(m_L<2^{-L/3}\), the common translation is in \((0,1)\).
+For the limit take \(t=\lceil\lgx h\rceil\) for \(h\ge2\).
+\end{proof}

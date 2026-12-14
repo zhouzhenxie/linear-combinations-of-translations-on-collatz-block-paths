@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store

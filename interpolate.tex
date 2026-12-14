@@ -1,0 +1,200 @@
+\section{Interpolation with different vectors at the two lengths}
+\label{sec:interpolate}
+
+We return to zero boundary sums. First we bound the separation
+of two lengths having the same positive target. The vectors
+at the endpoints may differ. Put \(\rho=\lgx 3\), \(W_i=\rho J_i\) and
+\(G_i=W_i-E_i\).
+
+\begin{proposition}\label{prop:ceiling}
+Let \(L\ge1\), \(D,h\ge0\) and suppose the path is available
+through boundary \(L+h+D\). For \(j=L,L+h\), suppose there
+are integral vectors \(z^{(j)}\) supported in \([0,D]\)
+with \(X(z^{(j)})=0\) and the same
+\(U_j(z^{(j)})=u\in(0,1)\). Then
+\[
+ E_{L+h}+\lgx(1/u)
+       \le \rho J_L+\rho(D-b_D)+b_D
+       \le \rho J_L+\rho D .
+\]
+Consequently for \(D=o(L)\) one has
+\(\limsup h/L\le(5\rho-7)/6\).
+For \(D=o(L)\) on a fixed infinite path with limiting \(B\)
+frequency \(p\),
+this upper bound can be replaced by
+\((4+p)\rho/(6+p)-1\).
+\end{proposition}
+\begin{proof}
+At length \(L\) the denominator of \(C_i(L)\) divides
+\(3^{J_{i+L}-J_i}\). Since \(b_{i+L}-b_L\le i\),
+we have \(J_{i+L}-J_i\le J_L+D-b_D\).
+On the other hand at length \(k=L+h\),
+\[
+ u=\sum_i z_i^{(k)}(x_i+C_i(k))
+    =\sum_i z_i^{(k)}\,2^{E_{i+k}-E_i}3^{J_i-J_{i+k}}x_{i+k}.
+\]
+Here \(E_{i+k}-E_i\ge E_k-b_D\).
+The numerator of \(u\) in lowest terms therefore has binary
+order at least \(E_k-b_D\). Comparing its size with the
+denominator bound proves the first assertion. Use
+\(E_{L+h}\ge E_L+6h\) and
+\(\rho J_L-E_L\le(5\rho-7)L\) for the second.
+If \(b_j=pj+o(j)\), substitute at \(L\) and \(L+h=O(L)\)
+to obtain the last assertion.
+\end{proof}
+
+\subsection{A common value with coefficients allowed to vary}
+We now allow the two coefficient vectors to differ. Fix the
+initial integer. In the next theorem assume the path is available
+through boundary \(K+D\).
+
+\begin{theorem}\label{thm:interpolate}
+Let \(1\le L<K\), \(D\ge1\), \(B\ge0\), and \(n=B+D+1\).
+Suppose \(L\to\infty\), \(n=o(L)\), \(n=o(K-L)\).
+Suppose there are two integer vectors \(z^{(\ell)}\), for
+\(\ell=L,K\), supported in \([0,D]\), of norm at most \(2^B\),
+satisfying
+\[
+ \sum_i z^{(\ell)}_i x_i=0,\qquad
+ \sum_i z^{(\ell)}_i C_i(\ell)=u,\qquad 0<u<1 .
+\]
+For all sufficiently large \(L\), the following hold.
+\begin{enumerate}
+\item The two slope sums \(\sum_i z^{(\ell)}_i S_i\)
+are the same positive dyadic rational \(F\).
+There is a rational trajectory
+\(y_{j+1}=S_{[j,j+1)}(y_j+c_{[j,j+1)})\)
+on \([L,K]\) such that
+\[
+       u=F m_j(x_j-y_j) \qquad (L\le j\le K).
+\]
+There is a positive integer common denominator \(q\) for the \(y_j\)'s
+with \(q+\max_j|qy_j|\le2^{O(n)}\).
+\item There is an integer \(d=O(n)\) and a new target
+\(0<u'<1\) such that every length
+\(L\le j\le K-d\) admits an integer vector supported in
+\([0,d]\), with \emph{at most five} nonzero entries and
+norm at most \(2^{O(n)}\), giving boundary sum zero
+and translation sum exactly \(u'\) at length \(j\).
+In fact \(u'/u\) is a positive rational of logarithmic
+height \(O(n)\).
+\end{enumerate}
+For the existence of \(u'\) and the interpolating vectors in
+part 2, one can replace the endpoint hypotheses by the existence
+of any rational trajectory on \([L,K]\) following the displayed
+affine maps with the displayed common height bound. In this
+version there is no prescribed \(u\).
+\end{theorem}
+
+\begin{proof}
+We use the two decompositions of the prefix in
+\eqref{eq:interpolate-total}.
+For the two given vectors write \(F_\ell,H_\ell\) for their
+respective data. We have
+\[
+ |F_\ell|+|H_\ell|\le2^{O(n)},\qquad
+ 2^{E_D} F_\ell,\ \ 2^{E_D}3^D H_\ell\ \in\mathbb Z .
+\]
+Indeed the degree in three in \(P_{[j,j+i)}\) exceeds \(J_i\)
+by at most \(i\). Substituting
+\(m_Kx_K=m_L(x_L+c_{[L,K)})\) in the two equalities yields
+\[
+    (F_L-F_K)x_L=F_K c_{[L,K)}+m_{[L,K)}H_K-H_L .
+\]
+The right side is \(2^{O(n)}\) in magnitude, whereas
+\(x_L\ge\lambda^L\) and \(2^{E_D}\le2^{7D}\).
+This proves equality of the slope sums. A negative common
+value is ruled out by the same comparison. If both vanish,
+\(u\le 2^{-G_K+O(n)}\).
+On the other hand the denominator at \(L\) and the binary
+order at \(K\), exactly as in Proposition~\ref{prop:ceiling},
+give \(u\ge2^{E_K-W_L-O(n)}\).
+This would force \(W_K-W_L=O(n)\), a contradiction.
+
+Define \(y_j=x_j-u/(F m_j)\).
+The subtracted term evolves by pure multiplication by the
+slope, so \(y\) follows the affine maps. At the two endpoints
+\(y_\ell=-H_\ell/F\), and
+\(q=3^D 2^{E_D}F\) is a positive integer clearing both.
+At every intermediate position \(qy_j\) has denominator
+a power of two by forward iteration, and a power of three
+by backward iteration. Thus it is integral. From the terminal
+endpoint, \(|y_j|\le4+|y_K|\), proving the height bound.
+
+We now prove the converse construction. Assume only the
+trajectory and the height bound, with \(n=o(L)\) and
+\(n=o(K-L)\). We give the details of the constant multiplier
+needed to work at arbitrarily many positions simultaneously.
+At position \(j\) let
+\[
+       \delta_i=b_{j+i}-b_j-b_i,\qquad s=2/3,\qquad
+       A_i=195+16\epsilon_i,\quad\epsilon_i={\bf1}_{w_i=B}.
+\]
+The \(i\)-th coefficient of \(H_j+y_jF\) equals
+\(s^{\delta_i}y_{j+i}\) by affine transport.
+Write \(p_i=81\cdot3^{\epsilon_i}\),
+\(q_i=64\cdot2^{\epsilon_i}\), \(t_i=3^{\epsilon_i-1}A_i\).
+The two-coordinate vector
+\(e(i)=-p_i{\bf e}_i+q_i{\bf e}_{i+1}\)
+has zero slope sum and
+\[
+             (X,H_j)(e(i))
+          = (t_i,\ 3^{\epsilon_i-1}s^{\delta_i}A_{j+i}) .
+\]
+In particular the ratio of second to first entry is
+\(s^{\delta_i}A_{j+i}/A_i\).
+
+Take a positive integer \(d\ge2\), to be fixed below.
+If the first \(d\) letters at \(j\) differ from the initial
+\(d\) letters, let \(r\) be their first mismatch. When \(r>0\)
+the two columns from \(e(0),e(r)\) are independent, since
+their ratios are one and a different number. When \(r=0\)
+use \(e(0),e(1)\). Their ratios have different binary orders
+since \(\delta_1=\pm1\) and all \(A_i\) are odd.
+In all cases the two-by-two matrices belong to one fixed
+finite set of invertible rational matrices, as only
+\(\delta_i=0,\pm1\) occur in the chosen columns.
+Let \(C\) be a common positive multiple of all denominators of
+entries of their inverses, also divisible by 65 and 211.
+This integer is independent of \(d\), the path and the markers.
+
+Since \(x_0\) is fixed and \(q+\max_{L\le i\le K}|qy_i|\le 2^{O(n)}\),
+we can choose one \(d=O(n)\) for all \(j\), with \(2\le d<K-L\)
+for large \(L\), such that
+\[
+       Cq6^d(x_0+5+\max_{L\le i\le K}|y_i|)<2^{6d-1}.
+\]
+For a valid marker \(L\le j\le K-d\), if all \(d\)
+letters agree, the integer \(q(x_0-y_j)\) is divisible by
+\(2^{E_d}\), by transporting to \(x_d,y_{j+d}\).
+The displayed bound forces \(y_j=x_0\). In this case
+\(H_j=X-x_0 F\) on the permitted coordinates.
+
+Choose \(1\le a<2^{E_d}\) with \(a3^{J_d}\equiv1\bmod 2^{E_d}\).
+The integer vector
+\[
+      v=a{\bf e}_d+\frac{1-a3^{J_d}}{2^{E_d}}{\bf e}_0
+\]
+has \(F(v)=2^{-E_d}\) and norm \(2^{O(d)}\).
+Both \(q6^d X(v)\) and \(q6^d(H_j+y_j F)(v)\)
+are integral by the transported coefficients above.
+Starting with \(Cq6^d v\), cancel these two values by
+an integral combination of the chosen edge vectors using
+the inverse matrix. The matrix is unchanged on replacing
+\(H_j\) by \(H_j+y_j F\) there. In the case of complete
+agreement the two values are identical, and \(e(0)\)
+alone suffices. Every coefficient has size \(2^{O(d+n)}\)
+since \(x_i\le2^i x_0\) and \(C\) is fixed.
+There are at most five nonzero entries, as the edge at zero
+shares an index with \(v\).
+
+All resulting vectors have slope sum
+\(F'=Cq6^d 2^{-E_d}\). Their boundary sum is zero, and
+\eqref{eq:interpolate-total} gives the common translation
+\[
+       u'=F'm_j(x_j-y_j)=F'm_L(x_L-y_L).
+\]
+It is positive for large \(L\) and less than one by
+\(m_Lx_L\le x_0+4\) and the choice of \(d\).
+In the original setting \(u'/u=F'/F\), as claimed.
+\end{proof}

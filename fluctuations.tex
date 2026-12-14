@@ -1,0 +1,89 @@
+\begin{corollary}\label{cor:typical-fluctuations}
+Choose the letters independently with probability \(p\in(0,1)\)
+of \(B\), and put \(q=\max(p,1-p)\). Let \(h,t\ge1\) be integers,
+\(n=h+1+t\), \(N=L+h+n\). For \(R>0\) put
+\[
+ D=\lceil3R\rceil,\qquad
+ H=n(\lgx n+8+4D)+8h+9 .
+\]
+If \(L\ge3H\), then outside a set of words of length \(N\)
+of probability at most
+\[
+ \left(1+\frac{2q}{1-q}\right)q^t+4\exp(-R^2/n)
+\]
+one has \(h-t\le d_{\mathbb R}(L,h)\le h\) and
+\(d_{\mathbb R}(L,h)\le d_+(L,h)\le n\).
+The same witness for \(d_+\le n\) works for all positive
+realizations of the word, with \(X(z)=F(z)=0\) and
+\(\|z\|_\infty<2^H\).
+
+In particular, take \(t=\lceil\lgx h\rceil\) for \(h\ge2\).
+When \(h\to\infty\) and \(h=o(L^{2/3})\), both minima divided
+by \(h\) tend to one in probability. This includes uniform words
+at \(p=1/2\) and the distribution induced by natural density
+among positive starts admitting \(N\) blocks at \(p=1/3\).
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{thm:typical-window} a forced next entry now has
+conditional probability at most \(q\). Thus a recurrence of exact
+degree \(d<m\) has probability at most \(q^{m-d}\). Each of the two
+sums over degrees is at most \(q^{t+1}/(1-q)\), and the initial
+row lies in the span of the terminal rows with probability at most
+\(q^t\). Independence still holds since \(L\ge n\).
+
+Write \(b'_j=b_{L+j}-b_L\). Except with probability at most
+\(4\exp(-R^2/n)\), we have
+\[
+ |b_j-pj|\le R\quad(0\le j\le n),\qquad
+ |b'_j-pj|\le R\quad(0\le j\le n+h).
+\]
+Indeed, for either centered sum \(Y_j\) and its final index
+\(m\le2n\), one has
+\(\mathbb E\exp(\theta Y_m)\le\exp(m\theta^2/8)\).
+For one centered letter the logarithm of the moment generating
+function vanishes with its first derivative at zero and has
+second derivative at most \(1/4\).
+For \(\theta>0\), conditioning on the first time \(Y_j\ge R\)
+and using independence of the remaining centered letters gives
+\(\mathbb E\exp(\theta Y_m)\ge
+e^{\theta R}\Pr(\max_{j\le m}Y_j\ge R)\).
+Take \(\theta=4R/m\) and apply the same argument to \(-Y_j\).
+
+On these good events, rescale column \(i\) of the full rank matrix
+in Theorem~\ref{thm:typical-window} by \(s^{-b_i}\) and terminal
+row \(r\) by \(s^{-b'_r}\). The new matrix \(M\) has initial row
+\((A_i)_{i<n}\) and terminal entries
+\[
+ s^{\delta_{r,i}}A_{L+r+i},\qquad
+ \delta_{r,i}=b'_{r+i}-b'_r-b_i,\qquad |\delta_{r,i}|\le D .
+\]
+Thus \(6^D M\) has integer entries bounded by \(211\cdot9^D\).
+Let \(v\) have first entry zero and terminal entries
+\(\lambda^r s^{-b'_r}\), which are at most \((243/128)^h<2^h\)
+with denominators dividing \(2^{7h}\).
+Choose a nonsingular square submatrix \(C\) of \(6^D M\) using
+all \(k=h+2\) rows. Apply Cramer's rule to \(C\) with right side
+\(6^D2^{7h}v\), multiply by \(|\det C|\) and fill unused
+coordinates with zeros. This gives an integer vector \(d\) with
+\[
+ Md=Wv,\qquad W=2^{7h}|\det C|,\qquad
+ \max(W,\|d\|_\infty)\le k!(211\cdot9^D)^k2^{8h}<2^{H-9}.
+\]
+By \eqref{eq:finite-edge}, the integral vector
+\(z=\sum_{i<n}3^{1-\epsilon_i}d_i E(i)\) satisfies
+\[
+ X(z)=F(z)=0,\qquad U_{L+r}(z)=m_L W\in(0,1)\quad(0\le r\le h).
+\]
+Here \(m_L<2^{-L/3}\), and the scaled edges have entries
+\(-243\) and either \(192\) or \(128\), so
+\(\|z\|_\infty\le435\|d\|_\infty<2^H\).
+
+For the limit take \(R=\sqrt{L/\sqrt n}\). Then \(R^2/n\to\infty\)
+and \(H=o(L)\). Finally, each word of length \(N\) selects one
+class modulo \(2^{6N+b_N}\), hence \(2^{N-b_N}\) classes modulo
+\(2^{7N}\). The classes from distinct words are disjoint and
+number \(3^N\) in total. Thus for each \(N\) the conditional
+natural density of the word is
+\((2/3)^{N-b_N}(1/3)^{b_N}\), as asserted.
+\end{proof}

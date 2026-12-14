@@ -1,0 +1,63 @@
+\subsection{Parity coding and related questions}
+For a block word \(W\), let \(0\le d_1<\cdots<d_J\) be the positions
+of the odd inputs in its expanded shortcut word, starting at zero.
+The finite parity correspondence and the affine iterate formula
+are classical \cite[Theorems~1.1--1.2 and Corollary~1.3]{Terras}.
+In the notation of Halbeisen and Hungerb\"uhler
+\cite[(2)--(4) and Lemma~2]{HH}, the numerator \(\varphi(W)\)
+is \(t_W\). Hence
+\[
+  c_W=\frac{\varphi(W)}{3^J}
+     =\sum_{r=1}^J\frac{2^{d_r}}{3^r}.
+\]
+The concatenation rule follows by splitting this sum.
+Thus \(-c_W\) is the value of the inverse parity coding on the
+word extended by zeros \cite[(1.5)--(1.6)]{BL}.
+
+\paragraph{Small solutions and the slope constraint.}
+The homogeneous system consisting of \(X(z)=0\) and \(q\) increment
+equations has rank at most \(q+1\). Thus any \(q+2\) available
+columns already give a nonzero integral relation. For sparse bases
+of controlled height see Forst and Fukshansky
+\cite[Theorem~1.1]{SparseBasis}. The problem of avoiding a proper
+subspace is also classical \cite[Theorem~1.2]{Avoidance}.
+Here we must show that the slope functional survives on the kernel
+and make its value sufficiently small after imposing integrality.
+The extra column in Theorem~\ref{thm:sparse-same} gives a second
+relation. We separate the binary orders of the two slope sums
+and use B\'ezout's identity to control their positive generator.
+For consecutive increments, Lemma~\ref{lem:force-kernel} uses a
+descent on the last nonzero coordinate to preserve the slope
+within the coefficient bound.
+
+\paragraph{Finite recurrences.}
+Put \(a_j=s^{b_j}A_j\). By \eqref{eq:incr},
+\[
+  243\lambda^k\bigl(U_{k+1}(z)-U_k(z)\bigr)
+      =\sum_{i=0}^D z_i s^{-b_i} a_{k+i}
+\]
+for vectors supported on \([0,D]\). Thus a nonzero real vector
+making the sum constant from \(L\) through \(L+h\) exists exactly
+when the Hankel matrix
+\((a_{L+t+i})_{0\le t<h,\,0\le i\le D}\) has rank at most \(D\).
+For \(h\ge D\) this is the finite recurrence criterion of
+\cite[pp.~85--86, (1)--(2)]{Elkies}. In the regime \(D=o(T)\)
+and \(h\ge\eta T\), the proof of Theorem~\ref{thm:kernel-union}
+extracts an integral recurrence with \(O(D)\)-bit coefficients
+on a shortened interval. Removing factors \(64X-81\) allows us
+to evaluate the remaining polynomial at \(\lambda\) and recover
+rational endpoint data of sublinear logarithmic height.
+
+Aliyev studies integrality of combinations of pairs of states
+on rational cycles \cite[Corollary~3.2 of the preprint]{Aliyev}.
+Weaver's recurrence bounds \cite[Theorems~1--3]{Weaver106} concern
+the states of an orbit in ordinary time or at fixed odd-step strides.
+Here the recurrence concerns the scaled increments \(a_j\), and each block
+can contain either four or five odd steps.
+
+The decomposition into adjacent relations in
+Lemma~\ref{lem:force-kernel} has a fixed-multiplier counterpart
+in \cite[proof of Theorem~1]{Mahler346}. There the rows come from
+\(2^{e_i}x_{i+1}=q x_i+D_0\) with \(q\) and \(D_0\) fixed.
+Here both vary with the block, and we use the decomposition to
+retain a nonzero slope sum after cancelling the increments.

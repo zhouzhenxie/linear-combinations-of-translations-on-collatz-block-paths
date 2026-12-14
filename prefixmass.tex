@@ -1,0 +1,222 @@
+\section{Several prefix lengths and one terminal height}
+\label{sec:prefixmass}
+
+Return to the original boundaries \(x_j\) and abbreviate
+\[
+ E_j=\lgx D_j,\qquad W_j=\lgx P_j,\qquad
+ G_j=W_j-E_j,\qquad \rho=\lgx3.
+\]
+Take an integer \(k\ge2\) and a set \(\mathcal P\) of
+\(M\ge0\) primes greater than three. A list has at most
+\(k\) entries, each consisting of a boundary \(0\le j\le T\),
+an observation with integer coefficients \(a,b\)
+\[
+ z=a x_j+b\ne0,\qquad 1\le a\le H,\qquad |b|\le H,
+\]
+and a label. Here \(H\ge1\) is a common bound. The joint label gives the score
+\(v_2(z)+\rho v_3(z)\). A prime label \(p\in\mathcal P\)
+gives the score \((\lgx p)v_p(z)\).
+For each label separately, group entries by the rational value
+\(m_j z/a\), keeping only a largest score in each group.
+Let \(S\) be the sum of the scores so retained.
+Put \(L=\lgx H\), and let \(F\) be the least common multiple
+of all denominators \(a\) in the list, taking \(F=1\) for
+the empty list.
+
+\begin{theorem}\label{thm:prefixmass}
+Except for at most
+\(\exp(Ck\ln(2k(M+1)))\) nonnegative integers \(n\)
+depending only on \(k,\mathcal P\), the following holds with
+\(B=2^n\). For every positive path with
+\(T+\lgx x_0\le B\) and every such list,
+\[
+ S\le \lgx x_T+B/k+
+          O\big(k(\lgx F+L+2^{6k}k^3)\big).
+\]
+All constants are absolute and effective.
+\end{theorem}
+
+Thus the coefficient charge is linear in the list length for
+integral shifts or for a common denominator of controlled height.
+There is no loss of a maximum per prime here. In exchange the
+sample is small and the error counts exceptional dyadic scales,
+without locating the last one. For \(M=0\) this gives a bound
+for the joint contributions of two and three alone.
+
+\begin{proof}
+Write \(K=2^{6k}k^3\), \(U=K+3L+3\). Discard scores
+below \(16U\), at cost at most \(16kU\).
+We may suppose \(B\ge K\) and \(\lgx F+L\le B\),
+since otherwise the trivial bound \(k(B+L+1)\) suffices.
+Merge equal rational values across labels as nodes, retaining
+all selected scores. Choose a representative for each node,
+using its joint entry whenever present. In order of
+nondecreasing representative index write
+\[
+  Y_i=F m_{j_i}z_i/a_i,\qquad 1\le i\le d\le k .
+\]
+Ties of indices are arbitrary. These are distinct nonzero
+elements of \(\mathbb Z[1/6]\).
+The cases \(d=0,1\) follow from the product formula:
+for one node its integer \(Fz_1/a_1\) contains every selected
+prime power, since the multipliers \(m_j\) are units away
+from two and three, and the joint representative is used.
+Its logarithmic size is at most \(\lgx x_T+\lgx F+L+1\).
+
+\paragraph{A separation test.}
+For any one label the values of
+\(\rho v_3(Y_i)\) on its nodes differ pairwise by more
+than \(K\). Use the original two entries of this label,
+at \(j\le j'\), with primed symbols at the latter. Take
+\(V=[j,j')\), allowing the empty word, and put
+\[
+  R=D_Va z'-P_Va'z
+     =aa't_V+D_Vab'-P_Va'b .
+\]
+It is nonzero by the grouping rule and
+\(\lgx|R|\le W_{j'}-W_j+2L+3\).
+Write \(u=\rho v_3(z)\), \(h=v_2(z)\).
+If the claimed separation failed, then
+\[
+ |u'-u-(W_{j'}-W_j)|\le K+L,
+ \qquad
+ \rho v_3(R)\ge W_{j'}-W_j+u-K-L.
+\]
+Hence \(u\le U\) and the whole part of \(R\) prime to
+three has logarithm at most \(U\).
+For a prime label this contradicts the common prime power.
+For the joint label we get
+\(\min(h,E_{j'}-E_j+h')\le U\).
+Since \(h+u\ge16U\), both \(h'\) and \(E_{j'}-E_j\) are
+at most \(U\). But \(W_{j'}-W_j\le2(E_{j'}-E_j)\)
+then gives \(u'\le4U\), again impossible.
+
+\paragraph{A fixed system with upper weights.}
+At infinity use the forms \(Y_1,Y_2-Y_1,\ldots,Y_d-Y_{d-1}\),
+at finite primes the coordinates. Assign the following
+upper bounds \(b_{iv}\) for the base-two logarithms of their
+absolute values. Write \(C_1=\lgx F+L+3\).
+At infinity take
+\[
+      \lgx x_0+C_1,\quad C_1-G_{j_1},\ldots,C_1-G_{j_{d-1}} .
+\]
+Indeed the normalized translation over any word is between
+zero and four. At two and three take
+\(-E_{j_i}-h_i\) and \(W_{j_i}-u_i\),
+respectively, using \(h_i=u_i=0\) on nodes without a
+joint score. At any other prime take the negative of its
+score at the node, or zero if absent. This works also
+when the representative changes since \(F\) clears every
+denominator. With \(S'\) the retained sum after discarding,
+\[
+ A:=\sum_{i,v} b_{iv}
+    =\lgx x_0+d C_1+G_{j_d}-S'
+    \le\lgx x_T+d C_1-S'.
+\]
+It suffices to bound the scales permitting \(A<-B/k\).
+
+Round \(b_{iv}/B\) upwards to multiples of \(1/(100k^4)\),
+obtaining \(a_{iv}\). At most \(4k\) entries are recorded,
+including all forms at infinity, two and three. They lie in
+\([-10,10]\). Subtract each local mean and divide by \(100k\)
+to obtain \(c_{iv}\). The sums at each place vanish and
+the sum of the local maxima is at most
+\(20(k+3)/(100k)\le1\). The systems have determinant
+one in absolute value and at most \(2k\) distinct forms.
+For \(Q=2^{100kB}\), \(\delta=1/(200k^3)\),
+the twisted height in \cite[(2.13)]{EF} obeys
+\[
+ H_{\mathcal L,c,Q}(Y)
+    \le 2^{(B/d)\textstyle\sum a_{iv}}\le Q^{-\delta}.
+\]
+
+\paragraph{Excluding the exceptional subspace.}
+The exceptional subspace \(T_0\) of \cite[(2.21)]{EF}
+has nonnegative weight by comparison with zero, and
+Euclidean height at most \((\sqrt d)^{4^d}\) by
+\cite[Proposition~17.5]{EF}. Suppose it contains \(Y\),
+and let \(r=\dim T_0<d\).
+The coordinate forms bearing any one label are independent
+on \(T_0\). Otherwise a minimal dependence has integral
+coefficients bounded in absolute value by
+\(d!(\sqrt d)^{d4^d}\le2^{K/2}\), by applying Cramer's rule
+in a basis obtained from primitive maximal minors as in
+Lemma~\ref{lem:primecost}. Evaluation at \(Y\) contradicts
+the separation test, since multiplication by these coefficients
+cannot remove the unique minimum ternary order.
+
+Take one coordinate basis on \(T_0\) containing the joint
+nodes and use it at both two and three. At every other
+finite prime take a coordinate basis containing its own
+labelled nodes. At infinity write the indices of the joint
+extension as \(i_1<\cdots<i_r\). The forms
+\[
+    Y_{i_1},\quad Y_{i_2}-Y_{i_1},\ldots,
+                    Y_{i_r}-Y_{i_{r-1}}
+\]
+are a basis on \(T_0\). Each is a sum of the original real
+forms on its own interval. By multilinearity of the determinant
+one can select one original form per interval retaining a
+basis. The first costs at most \(\lgx x_0+C_1\), the later
+ones at most \(C_1-G_{j_{i_s}}\) for the interval from
+\(i_s\) to \(i_{s+1}\). The resulting sum of unrounded
+upper bounds over all places is therefore at most
+\[
+    \lgx x_0+rC_1+G_{j_{i_r}}-S'\le A .
+\]
+The restricted weight is a minimum over bases at each place.
+Using these choices and the total rounding loss, we get
+\[
+ 100k\,w(T_0)\le (1-r/d)A/B+4k/(100k^4)<0,
+\]
+a contradiction.
+
+\paragraph{Counting scales.}
+By \cite[Theorem~2.3]{EF} each rounded system permits at
+most \(\exp(O(k))\) intervals of the form
+\([Q_i,Q_i^{\omega})\) with \(\omega\ll k^3\ln(2k)\),
+besides an initial interval below \(k^{200k^3}\)
+by Hadamard's bound. The latter is exceeded for \(B\ge K\).
+Here the form bound is \(R_0=2k\), independent of \(M\).
+Each interval covers at most \(1+\lgx\omega\) dyadic scales.
+There are at most \((C k^4)^{4k}\) choices of the recorded
+values and at most \((1+kM)^k\) placements of prime scores
+for fixed \(d\). This proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:prefixmass}
+Fix \(a_*>0\). There is a sufficiently small \(c>0\)
+such that with \(k=k_n=\lfloor c\ln n/\ln\ln n\rfloor\)
+for large \(n\), the following holds apart from
+\(O(\sqrt s)\) indices \(n\le s\).
+For every path with \(T+\lgx x_0\le B=2^n\), take the
+joint label and any labels from the first \(\lfloor k^{a_*}\rfloor\) primes
+above three. Allow all list lengths, with \(L\le B/k^3\).
+After grouping by label and value, the sum of all scores
+at least \(2B/k\) is bounded by
+\[
+                        \lgx x_T+O(B/k).
+\]
+One may use \(L\le B/k^2\) if all the \(a\)'s divide
+one positive integer of logarithm at most \(B/k^2\).
+\end{corollary}
+\begin{proof}
+For each \(k\) use the full indicated prime set. Sum the
+exception bound of Theorem~\ref{thm:prefixmass} over the
+\(O(\ln s)\) possible values of \(k\) up to scale index
+\(s\). Choosing \(c\) small in terms of \(a_*\) makes
+the result \(O(\sqrt s)\). For lists of at most \(k\)
+entries the denominator charge is as required since
+\(\lgx F\le kL\), or by the assumed common multiple.
+Also \(2^{6k}k^4=o(B/k)\). If at least \(k\) retained
+scores exceeded or equalled the threshold, choose just
+\(k\) of them. Their sum would be at least \(2B\),
+contrary to \(\lgx x_T\le B\) and the proved bound.
+Thus all the indicated scores fit in one list.
+\end{proof}
+
+In particular on any fixed infinite positive path, take
+\(n=\lceil\lgx(T+\lgx x_0)\rceil\). The excluded lengths
+have logarithmic density zero, since each dyadic interval
+contributes a bounded sum of reciprocals. The result
+does not control the total of the scores below threshold.

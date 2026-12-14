@@ -1,0 +1,37 @@
+We use the shortcut Collatz map, taking odd inputs to
+\((3x+1)/2\) and even inputs to \(x/2\).
+The blocks \(A=OOOOEE\), \(B=OOOOOEE\) record the parities of
+the inputs. They have maps and domains
+\[
+ A(x)=(81x+65)/64\quad(x\equiv15\bmod64),\qquad
+ B(x)=(243x+211)/128\quad(x\equiv95\bmod128).
+\]
+Indeed \(k\) odd steps give \(3^k(x+1)/2^k-1\), which must
+then be divisible by four. At most one block is legal at any
+integer. Every finite word determines a single class modulo two
+to the power of its parity length. To see this inductively,
+shifting a start by the prefix modulus changes the endpoint by
+an odd number. Thus the next letter selects one lift.
+All statements concern positive integer boundaries
+\(x_0,x_1,\ldots\), with \(x_i\) the input of block \(w_i\).
+Whether any single positive start admits infinitely many such
+blocks in succession is open in this work.
+
+Put \(\lambda=81/64\), \(\nu=243/128\), and let \(b_j\) be the
+number of \(B\)'s at indices less than \(j\).
+For \(I=[i,j)\) write
+\[
+ P_I=3^{4(j-i)+b_j-b_i},\quad D_I=2^{6(j-i)+b_j-b_i},
+ \quad S_I=P_I/D_I,\quad m_I=1/S_I .
+\]
+A single subscript \(j\) on a product denotes the prefix \([0,j)\).
+A word \(W\) on an interval has forward map
+\((P_Wx+t_W)/D_W\), with products taken before cancellation.
+The normalized translation \(c_W=t_W/P_W\) satisfies
+\[
+ c_{UV}=c_U+m_U c_V,\qquad 0\le c_W\le4(1-m_W).
+\]
+The bound follows by composition from the two individual letters.
+Hence \(x_j+4\le S_I(x_i+4)\) and \(x_j\ge S_I x_i\) on \(I=[i,j)\).
+In particular \(\lambda x_i\le x_{i+1}\le2x_i\), for the
+upper bound using the input minima 15 and 95.

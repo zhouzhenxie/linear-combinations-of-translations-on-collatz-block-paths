@@ -1,0 +1,88 @@
+\subsection{Positive pairs with no exceptional lengths}
+
+We now allow a positive integer boundary sum and count pairs
+\((t,u)\) satisfying
+\begin{equation}\label{eq:force}
+  X(z)=t\in(0,2^{6L}),\qquad U_{L+r}(z)=u\in(0,1)
+                \quad(0\le r\le h),\qquad z_i\in\mathbb Z.
+\end{equation}
+For each choice of \(L,h\) and range of starts, one common set
+of indices is allowed for all the vectors in the count.
+
+\begin{corollary}\label{cor:fullcount}
+On a fixed infinite positive path, for every sufficiently
+large \(L\) and every \(0\le h\le L/19200\), the number
+of distinct positive pairs in \eqref{eq:force} is at least
+\[
+\begin{array}{c|c|c}
+ \mbox{allowed starts}&\mbox{uniform bound}&
+        \mbox{bound when }h=o(L)\\ \hline
+ {[0,L]}   &2^{0.17L}&2^{\lgx x_L-O(\sqrt{L(h+1)})}\\
+ {[0,18L]} &2^{4.9L}&2^{6L-O(\sqrt{L(h+1)})}
+\end{array}
+\]
+The support size common to all pairs and the coefficient
+bit lengths are \(O_{x_0}(\sqrt{L(h+1)})\).
+Uniformly in the first two columns one may use at most
+\(L/9\) starts and coefficient norm less than \(2^{0.212L}\).
+\end{corollary}
+\begin{proof}
+Set \(K\) as in Theorem~\ref{thm:allengths},
+\(H=\max(32,h)\le K/8\) and \(R=\lceil\sqrt{LH}\rceil\).
+Take \(A=\lgx x_L\) or \(A=6L\), according to the range of
+starts. Put \(\tau=\max(\lgx x_0,22H)\). Select heights from \(\tau\)
+through \(A-R-9H-4\) with spacing \(R+26H+4\), starting at
+\(\tau\). Their number is
+\[
+ n=1+\left\lfloor\frac{A-\tau-R-9H-4}{R+26H+4}\right\rfloor .
+\]
+At each selected height \(d\) use the first \(a\) with
+\(\lgx x_a\ge d\). The overshoot is at most one, and the sets
+of \(2H\) consecutive starts beginning there are disjoint.
+The sets fit the shorter range since
+\(x_{L-2H}\ge 2^{-2H}x_L\), and the longer range since
+\((81/64)^{179}>2^{60}\) and \(18L-2H>17.9L\) for large \(L\).
+
+Take the vectors of Lemma~\ref{lem:force-move} on these sets.
+Their positive boundary sums increase by a factor at least
+\(2^{R+2}\) per step, and the last is at most \(2^{A-R-3}\).
+Multiply each vector by an independent integer in \([0,2^R)\)
+and add. A geometric series bounds the resulting boundary sums
+strictly below \(2^A\), and comparison at the last differing digit shows
+that all \(2^{Rn}\) sums are distinct. Each corresponding
+translation is constant throughout the window and has magnitude
+less than \(n2^{R+7H}\).
+
+Group these translations in half-open intervals of width \(u_*\),
+the positive translation given by Theorem~\ref{thm:allengths}.
+There are at most
+\(4n2^{R+7H+225K}\) strips meeting the translation range.
+In the largest class, subtract the vector with the least boundary
+sum from each of the others and add the zero-boundary vector of
+Theorem~\ref{thm:allengths}. The new boundary sums are distinct
+and strictly between zero and \(2^A\). For large \(L\),
+\(2^A\le2^{6L}\) since \(x_L\le2^Lx_0\).
+The new translations lie in \((0,2u_*)\subset(0,1)\).
+This gives at least
+\[
+      2^{Rn-R-7H-225K-\lgx(4n)}-1
+\]
+positive pairs. The support size is at most \(2Hn+32K\),
+and the coefficient norm at most \(2^{R+6H}+2^{507K}\).
+Since
+\[
+ \frac{R(A-\tau-R-9H-4)}{R+26H+4}\le Rn,\qquad
+ n\le 1+6L/R ,
+\]
+these bounds already imply the last column and the order
+bounds. For the uniform bounds use \(K\le L/2400\),
+\(H\le L/19200\), and hence for large \(L\)
+\[
+  \frac{R}{R+26H+4}>0.84,\qquad
+  \tau+R+9H+4<0.009L,\qquad
+  R+7H+225K+\lgx(4n)<0.103L .
+\]
+Substitution using \(\lgx x_L\ge L\lgx\lambda>0.339L\)
+gives the stated counts. The two size bounds follow from
+\(2Hn\le2H+12\sqrt{LH}\) and the norm estimate above.
+\end{proof}

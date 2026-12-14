@@ -1,0 +1,161 @@
+\section{One sparse vector for a prescribed set of lengths}
+\label{sec:sparse-same}
+
+The construction uses a single path, which may be finite.
+The support bound counts the nonzero entries.
+
+\begin{theorem}\label{thm:sparse-same}
+Let \(\mathcal K\) be any set of \(q\ge1\) positive integers.
+Put
+\[
+ r=q+1,\qquad
+ M=12+\lceil\lgx(x_0+4)\rceil+\lceil\lgx(r+2)\rceil,\qquad
+ D=M8^{r+1}.
+\]
+Suppose \(\min\mathcal K\ge120D\) and the path exists through
+boundary \(\max\mathcal K+D+1\). There is an integer vector
+\(z\), supported within the \(q+3\) positions
+\(\{M8^j:0\le j\le r+1\}\), such that
+\[
+ X(z)=0,\qquad \|z\|_\infty\le2^{27D},\qquad
+ U_k(z)=U_{k+1}(z)\quad(k\in\mathcal K).
+\]
+In addition \(F(z)>0\), and
+\[
+         2^{-6D-1}<U_j(z)<1
+\]
+at every \(j\ge120D\) for which the path exists through
+boundary \(j+D\). For an infinite path put
+\(\xi=\lim_{i\to\infty}x_i/S_i\). Then for every \(j\ge0\),
+\[
+          |U_j(z)-\xi F(z)|\le 2^{30D-j/3}.
+\]
+\end{theorem}
+
+The entries of \(z\) may depend on all the selected lengths.
+Under these hypotheses, one vector covers a union of disjoint
+windows containing \(q\) increments in total. The
+constant value within a window may differ between windows.
+On a fixed infinite path and for large \(N\) one can take
+\(q=\lfloor(\lgx N)/4\rfloor\) arbitrary lengths above \(N\),
+since \(8^{r+1}\le64N^{3/4}\) and \(M=O_{x_0}(\ln\ln N)\).
+For finite paths, existence at the required length relative
+to the initial state is a hypothesis. Even for \(q=1\) one
+needs at least \(121D+1\) blocks, where \(D=512M\).
+The residue class construction for a prescribed word alone
+gives no such comparison with \(\lgx x_0\).
+
+\begin{proof}
+Put \(\delta_{i,k}=b_{i+k}-b_i-b_k\).
+Form an \(r\)-row matrix with column at \(i=M8^j\) given by
+\[
+          6^i\left(x_i,\,
+              \big(s^{\delta_{i,k}} A_{i+k}\big)_{k\in\mathcal K}
+                  \right)^{\!t}.
+\]
+The last letter needed has index at most \(\max\mathcal K+D\).
+Since \(b_{i+k}-b_k,b_i\in[0,i]\),
+\[
+  6^i s^{\delta_{i,k}}
+   =2^{i+\delta_{i,k}}3^{i-\delta_{i,k}}
+   \in\mathbb Z\cap[1,9^i].
+\]
+Also \(6^ix_i\le12^ix_0\). Put \(\ell=\lceil\lgx(r+2)\rceil\).
+As \(A_{i+k}\le211\), every entry in column \(i\) is bounded
+by \(2^{4i+M-\ell}\). For a minor on columns \(I\), write
+\(t=|I|\le r\) and \(T=\sum_{i\in I}i\). Its absolute value is at most
+\[
+      t!\,2^{4T+t(M-\ell)}\le2^{4T+tM}\le2^{5T},
+\]
+since \(t!\le2^{t\ell}\) and \(i\ge M\).
+
+Scan left to right, retaining a column if it increases rank.
+At least two columns are not retained. For each such column
+at \(n\), select a nonsingular square submatrix on all
+previously retained columns. The column at \(n\) belongs to
+their span, so solving on the selected rows recovers its
+coefficients on every row. Clearing the determinant in
+Cramer's rule gives an integral relation \(c\), extended
+by zeros. Its entry \(c_n\) is the nonzero determinant of
+the selected submatrix, up to sign. The other entries are
+minors with one column replaced. Thus
+\[
+      0<|c_n|\le2^{5n/7},\qquad \|c\|_\infty\le2^{40n/7}
+\]
+since all earlier indices sum to at most \(n/7\).
+With \(v_i=6^ic_i\), the equations give
+\(X(v)=0,\ U_k(v)=U_{k+1}(v)\) for every selected \(k\),
+by \eqref{eq:incr} after multiplying row \(k\) by
+\(\lambda^{-k}s^{b_k}/243\).
+Also \(\|v\|_\infty\le6^n2^{40n/7}\le2^{9n}\).
+
+The slope sum \(F(v)\) is dyadic. At column \(i\),
+\(v_2(6^iS_i)=-5i-b_i\).
+The term at \(n\) has order at most \(-5n+5n/7<-4n\).
+Every earlier nonzero term has order at least \(-6n/8\).
+Hence
+\[
+  F(v)\ne0,\qquad -6n\le v_2(F(v))<-4n,\qquad
+          |F(v)|\le2^{11n},
+\]
+where the size estimate follows from
+\(\sum_{i=0}^n S_i\le\sum_{i=0}^n2^i<2^{n+1}\).
+
+Use two discarded columns at indices \(n_1<n_2=n\), with
+vectors \(v^{(1)},v^{(2)}\) and slope sums \(F_1,F_2\).
+Put \(a_t=2^{6n}F_t\in\mathbb Z\) for \(t=1,2\),
+\(g=\gcd(a_1,a_2)>0\) and \(f=2^{-6n}g\). Then
+\[
+     -6n\le v_2(f)=\min_t v_2(F_t)<-4n.
+\]
+The odd part of \(g\) divides the odd part of \(|a_1|\),
+which is \(2^{-v_2(F_1)}|F_1|\le2^{17n_1}\).
+Since \(n_1\le n/8\),
+\[
+             2^{-6n}\le f\le2^{17n/8-4n}=2^{-15n/8}.
+\]
+Choose B\'ezout coefficients with \(u_1a_1+u_2a_2=g\),
+reducing \(u_1\) modulo \(|a_2|/g\) into \([0,|a_2|/g)\).
+Then \(|u_2|\le |a_1|/g\) by substitution, so
+\(|u_t|\le\max(|a_1|,|a_2|)\le2^{17n}\).
+Thus \(z=u_1v^{(1)}+u_2v^{(2)}\) satisfies \(F(z)=f\),
+\(\|z\|_\infty\le2^{26n+1}\le2^{27n}\le2^{27D}\), and all required
+homogeneous equations.
+
+By \eqref{eq:interpolate-total}, \(U_j(z)=m_jx_j f+m_j H_j(z)\).
+Here only boundary \(j+D\) is needed to evaluate \(U_j(z)\).
+Since \(0\le c_W\le4\) and \(n\ge M\ge17\),
+\[
+     |H_j(z)|\le4\cdot 2^{27n}\sum_{i=0}^n S_i
+              \le2^{28n+3}\le2^{29n}.
+\]
+The inequality \(\lambda^3>2\) gives \(m_j\le2^{-j/3}\).
+For \(j\ge120D\) the error \(m_j|H_j(z)|\) is at most
+\(2^{-11n}\). As \(1\le m_jx_j\le x_0+4\le2^M\),
+\[
+  2^{-6D-1}<2^{-6n}-2^{-11n}\le U_j(z)
+  \le2^{-7n/8}+2^{-11n}<1.
+\]
+On an infinite path \(m_jx_j=x_0+c_{[0,j)}\) increases to
+\(\xi\) with error at most \(4m_j\) by concatenation.
+Hence \(|U_j(z)-\xi f|\le(2^{29n}+4f)2^{-j/3}
+\le2^{30D-j/3}\).
+\end{proof}
+
+\paragraph{A failure of unrestricted synchronization.}
+Any fixed nonzero rational value \(u\) can occur at only
+finitely many lengths, even if \(z\) varies with \(k\).
+Indeed for any finitely supported integer vector with
+\(X(z)=0\) and \(U_k(z)=u\),
+\[
+ u=\sum_i z_i m_{[i,i+k)}x_{i+k}
+                     \quad\Longrightarrow\quad
+                  v_2(u)\ge 6k,
+\]
+because the \(x_{i+k}\) are integers and each inverse slope
+has binary order at least \(6k\). If \(0<u<1\), its denominator
+divides \(3^{5k}\), so its positive numerator is less than
+\(3^{5k}\) and \(v_2(u)<5k\lgx3\).
+Thus if \(k\) and \(k'\) lie in separate windows in
+Theorem~\ref{thm:sparse-same} and \(6k'\ge5k\lgx3\), the two
+windows must have different values.

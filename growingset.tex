@@ -1,0 +1,146 @@
+\subsection{A growing set of discarded primes}
+\label{sec:growingset}
+
+Here we keep the number of distinct observations bounded
+and allow each observation to use all primes in a list.
+The number of weight arrays can be reduced by counting
+nonnegative integer vectors with bounded sum.
+
+\begin{lemma}\label{lem:growingset}
+Fix an integer \(m\ge2\) and \(0<\eta<1\). For a set
+\(\mathcal P\) of \(M\) primes above three, consider at
+most \(m\) observations as in Theorem~\ref{thm:prefixmass}
+with distinct normalized values, and put
+\(\mathcal S=\mathcal P\cup\{2,3\}\).
+Except for at most \(\exp(O_{m,\eta}(1+M))\) nonnegative
+indices \(n\) depending only on \(m,\eta,\mathcal P\), we have,
+uniformly for all paths, bounds and lists with
+\(T+\lgx x_0\le B=2^n\),
+\[
+ \sum_i w_{\mathcal S}(z_i)\le
+   \lgx x_T+\eta B+O_m((M+1)(1+L)).
+\]
+\end{lemma}
+\begin{proof}
+Use the proof of Theorem~\ref{thm:prefixmass} with
+\(k=m\) for the dimension bound, initially allowing each
+node all \(M+1\) labels. If \(B<2^{6m}m^3\) or
+\(L>B/(m+1)\), the trivial bound \(m(B+L+1)\) suffices.
+Otherwise \(\lgx F+L\le(m+1)L\le B\), since each observation
+uses the same denominator for all its labels.
+Discard each label score below \(16(2^{6m}m^3+3L+3)\),
+at the stated cost, and omit nodes left without any score.
+All pairwise tests and the restricted-basis argument are
+unchanged, since independence is used separately at each label.
+
+In the rounding step it suffices to handle \(A<-\eta B\).
+Round \(b_{iv}/B\) upwards to multiples of
+\(\tau=\eta/(100m^2(M+3))\).
+The total rounding loss is at most
+\(m(M+3)\tau=\eta/(100m)\). If \(2\le d\le m\) and the
+exceptional subspace \(T_0\) of dimension \(r\) contains
+the sample, the same basis estimate gives
+\[
+  100m\,w(T_0)\le (1-r/d)A/B+\eta/(100m)<0
+\]
+in contradiction to its nonnegative weight.
+Take \(Q=2^{100mB}\), \(\delta=\eta/(200m^2)\).
+The sum of the local maxima after centering and division
+by \(100m\) is at most one. Indeed the three original places
+cost at most \(60\) before division, and at the other primes
+the sum of absolute normalized weights is at most \(3m\),
+by the bound \(\lgx|z_i|\le B+L+1\).
+The base-two logarithm of the twisted height is at most
+\(B(-\eta+\eta/(100m))/d\le-\delta\lgx Q\).
+For a fixed dimension and ordering, the three original places
+cost \((O_{m,\eta}(M+3))^{3m}\) choices.
+The other weights divided by \(-\tau\) are nonnegative
+integers of total at most \(3m/\tau\) in at most \(mM\)
+slots. By the weak composition formula there are at most
+\(2^{mM+\lfloor3m/\tau\rfloor}\) possibilities. The form
+systems are fixed coordinate systems at these primes.
+With \(R_0=2m\), the initial cutoff and number of dyadic indices allowed per
+array are bounded in terms of \(m,\eta\) alone by
+\cite[Theorem~2.3]{EF}, giving the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:growing-target}
+Fix one infinite positive path. For large \(j\) let
+\(\mathcal S_j\) consist of two, three and the first
+\(M(j)=o(\ln\ln j)\) primes above three, where the counts
+are nonnegative integers. Fix \(H(j)\ge1\) with
+\(\lgx H(j)=o(j/\ln\ln j)\). Allow all nonzero
+\(z=a x_j+b\) with integers \(1\le a\le H(j)\),
+\(|b|\le H(j)\).
+For any prescribed nonnegative \(e(j)=o(j)\), the lengths
+\(j\) at which even one such observation satisfies
+\[
+             \lgx|z|-w_{\mathcal S_j}(z)\le e(j)
+\]
+have logarithmic density zero.
+\end{corollary}
+\begin{proof}
+Fix an integer \(r\ge1\) and consider
+\(2^{n-r}\le j<2^n\). Use \(B=2^{n+1}\) and enlarge all
+prime sets to the initial segment of maximum size in this
+window. With \(n\le s\), the maximum size over all these
+windows is \(o(\ln s)\). We can therefore apply
+Lemma~\ref{lem:growingset} with \(m=2\) and fixed
+\(\eta=2^{-r}/20\), excluding only \(s^{o(1)}\) values
+of \(n\le s\). Indeed sum the exception bounds over the
+possible integer sizes. Also
+\((1+M)\max\lgx H(j)=o(2^n)\) in the window.
+
+Every qualifying score for the enlarged set is at least
+\(\lgx x_j-o(2^n)\), since \(|z|\ge x_j-H(j)\) and
+\(x_j\ge\lambda^j x_0\).
+Two distinct normalized values at \(i\le j\) in the same
+nonexceptional window would contradict the lemma with
+\(T=j\), since \(\lgx x_i-\eta B\ge (1/3-1/10)2^{n-r}\).
+Thus all successes there have the same normalized value.
+For their first and last indices \(i\le j\), equality
+forces
+\[
+      W_j-W_i\le \rho v_3(z_j)+o(2^n)
+                 \le G_j+o(2^n),
+\]
+using \(v_3(z_i)\ge0\), \(\lgx a_i,\lgx a_j=o(2^n)\)
+and \(\rho v_3(z_j)\le\lgx|z_j|\le G_j+o(2^n)\). Hence
+\(6(j-i)\le G_i+o(2^n)\le i+o(2^n)\).
+The total reciprocal weight of the successes in a regular
+window is therefore at most \(\ln(7/6)+o(1)\).
+
+Take disjoint windows with \(n\) a multiple of \(r\).
+The exceptional ones each cost at most \(r\ln2+o(1)\).
+There are \(s/r+O(1)\) full windows up to \(2^s\), of
+which only \(s^{o(1)}\) are exceptional. A final partial
+window costs \(O_r(1)\). The upper logarithmic density is bounded by
+\(\ln(7/6)/(r\ln2)\), tending to zero as \(r\to\infty\).
+\end{proof}
+
+For a direct application allow all integer vectors
+\((u_0,\ldots,u_d)\) with prescribed bounds
+\(d+\lgx(1+\max|u_i|)\le h(j)=o(j/\ln\ln j)\).
+Write
+\[
+ A=\sum_{i=0}^d u_i S_i,\qquad
+ U=\sum_{i=0}^d u_i(x_i+c_{[i,i+j)}).
+\]
+For nonzero \(A,U\) the lengths admitting even one such
+vector with
+\(\lgx|U|-w_{\mathcal S_j}(U)\le e(j)\)
+again have logarithmic density zero. In particular this
+includes all the zero-boundary sums \(\sum_i u_i x_i=0\)
+satisfying these hypotheses. Indeed \eqref{eq:interpolate-total} gives
+\[
+      U=m_j\left(Ax_j+\sum_i u_i S_i c_{[j,j+i)}\right).
+\]
+Multiply the parenthesis by \(D_d P_{[j,j+d)}\) and change
+its sign if necessary. This gives an integer observation
+of coefficient logarithms \(O(1+h(j))\) since
+\(S_i\le2^i\), \(0\le c_V\le4\), and the displayed
+multiplier clears all denominators. Its part supported outside
+\(\mathcal S_j\) agrees exactly with that of \(U\), since
+the ratio of the observation to \(U\) is
+\(\pm D_dP_{[j,j+d)}/m_j\), a signed product of powers
+of two and three.

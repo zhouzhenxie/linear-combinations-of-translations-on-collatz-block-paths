@@ -1,0 +1,177 @@
+\section{A joint bound for repeated linear targets and copied words}
+\label{sec:kernelcost}
+
+Fix a nonnegative function \(r(T)=o(T)\).
+An interval \(I=[L,K)\subset[0,T)\), \(K=L+h\), qualifies
+if the path is legal through boundary \(K+D\) for some
+\(D\ge0\) and at least one of the following holds.
+\begin{enumerate}
+\item For a nonzero real vector \(z\) on \([0,D]\),
+\[
+   \sum_{i=0}^{D}z_i C_i(k)\quad\mbox{is constant for }
+                      k=L,\ldots,K.
+\]
+Here \(D\le r(T)\), without any coefficient bound.
+\item Two integral vectors \(z^{(L)},z^{(K)}\) on \([0,D]\),
+each with \(D+\lgx\|z^{(j)}\|_1\le r(T)\), satisfy
+\[
+ \sum_i z_i^{(L)}(x_i+C_i(L))
+   =\sum_i z_i^{(K)}(x_i+C_i(K))\ne0.
+\]
+Here no intermediate length is tested. In particular this
+includes a common nonzero translation at two lengths when
+both boundary sums vanish.
+\end{enumerate}
+Vectors and targets may change between intervals.
+
+\begin{theorem}\label{thm:kernel-union}
+Fix \(0<\eta<1\) and an integer \(k_0\ge0\).
+Take any positive legal path through boundary \(T\).
+The extra boundaries required by each test must be available
+on the same path, possibly beyond \(T\). Form \(B\) from the union
+of any number of qualifying
+intervals of length at least \(\eta T\). Also include in
+\(B\) the targets of any number of copies within the prefix
+of length \(T\), each of length at least \(\eta T\) and with
+at most \(k_0\) mismatches. For fixed \(r,\eta,k_0\), uniformly
+over the path, its initial integer and all these choices,
+\[
+ W(B)\le\lgx x_0+G([0,T))+o(T),\qquad
+ (6+g)|B|\le\lgx x_0+gT+o(T).
+\]
+\end{theorem}
+
+\begin{proof}
+We verify the endpoint condition \eqref{eq:kernelcost-split}
+of Lemma~\ref{lem:union-copycost} for every qualifying interval
+of length \(h\ge\eta T\). We obtain the same height bound
+\(R(T)=O(1+r(T))=o(T)\) for every nonempty subinterval
+\(V=[n,n+l)\) of each such interval, uniformly in the witnesses.
+
+\paragraph{Constant sums.}
+Put \(s=2/3\), \(y_j=s^{b_j}\), \(a_j=y_j(195+16(b_{j+1}-b_j))\),
+and use \(\mathcal R\) for forward shift.
+The first differences of the constant sums, multiplied by
+\(243\lambda^j\), give
+\((P(\mathcal R)a)_j=0\) throughout the original interval, where
+\(P(X)=\sum_i z_i s^{-b_i}X^i\).
+For \(D=0\) this is impossible by positivity. For \(D>0\)
+consider the matrix
+\[
+        (a_{L+t+j})_{0\le t<h-D,\ 0\le j\le 2D}.
+\]
+Here \(h>D\) for large \(T\). The \(D+1\) independent
+polynomials \(X^i P(X)\), \(0\le i\le D\), annihilate its rows.
+Select at most \(D\) rows spanning the row space, and scale
+each by \(3^{2D}/y_{L+t}\). All entries are now integers
+in \([0,211\cdot3^{2D}]\). With \(M=2^{8D}\) digits per column
+there are at most
+\[
+           \big(212(2D+1)3^{2D}M\big)^D<M^{2D+1}
+\]
+images. Indeed \(212(2D+1)3^{2D}<2^{8(D+1)}\) at \(D=1\)
+and the left side grows by a factor at most \(15\) per step.
+A nonzero difference gives an integral recurrence
+of degree at most \(2D\) on \([L,K-D)\), with sum of
+absolute coefficients at most \((2D+1)M\le2^{10D}\).
+
+We may remove factors \(64X-81\) one at a time.
+The quotient \(Q\) is integral by primitivity and
+\(17\|Q\|_1\le\|(64X-81)Q\|_1\) by the triangle inequality.
+Now \(v_t=(Q(\mathcal R)a)_{L+t}/y_L\) satisfies
+\(v_{t+1}=\lambda v_t\) for \(0\le t<h-D\).
+The integer \(3^{2D} v_0\) has size at most
+\(211\cdot3^{2D}2^{10D}=2^{o(T)}\) and is divisible by
+\(2^{6(h-D)}\), since \(v_{h-D}\) has odd denominator.
+Hence \(v_0=0\) for large \(T\), so \(Q\) still annihilates
+the sequence on \([L,K-D)\). This test works uniformly at every
+division because the degree and coefficient norm only decrease.
+
+For the final polynomial \(Q(X)=\sum q_iX^i\),
+\(Q(\lambda)\ne0\). Put \(V_j=\sum q_i\lambda^i C_j(i)\).
+First suppose \(V=[n,n+l)\subset[L,K-D)\).
+Summing the recurrence with weights
+\(\lambda^{-t}/(243y_n)\) at \(n+t\), \(0\le t<l\), gives
+\[
+ 0=\sum_i q_i\lambda^i\big(C_n(i+l)-C_n(i)\big)
+    =Q(\lambda)c_V+m_V V_{n+l}-V_n .
+\]
+The three coefficients \(Q(\lambda),V_n,V_{n+l}\) have
+denominators dividing \(2^{12D}3^{2D}\) and magnitudes at most
+\(4\lambda^{2D}\|Q\|_1\), so \(A=V_n/Q(\lambda)\),
+\(A'=V_{n+l}/Q(\lambda)\) give \eqref{eq:kernelcost-split}
+with heights \(O(1+D)\).
+Appending a suffix \(U\) of at most \(D\) letters changes
+\(A'\) to \(S_U(A'-c_U)\), still of height \(O(1+D)\).
+Intervals entirely inside the last \(D\) positions satisfy
+the assertion by taking \(A=c_V,\ A'=0\).
+
+\paragraph{Two equal totals.}
+Write \(u\ne0\) for the common value. For \(j=L,K\), put
+\[
+ F_j=\sum_i z_i^{(j)}S_i,\qquad
+ H_j=\sum_i z_i^{(j)}S_i C_j(i).
+\]
+Identity \eqref{eq:interpolate-total} gives \(u=m_j(F_jx_j+H_j)\).
+Both coefficients have logarithmic height \(O(1+r(T))\), since
+their denominators divide \(2^{7D}3^D\) and their magnitudes
+are at most \(4\cdot 2^D\|z^{(j)}\|_1\).
+In particular \(F_K\ne0\). Indeed the denominator of \(u\)
+at \(L\) divides \(P_L3^D\), and at \(K\) its binary order
+is at least \(\lgx D_K-7D\). If \(F_K=0\), then
+\[
+   (D_K/P_L)2^{-o(T)}\le |u|\le(D_K/P_K)2^{o(T)},
+\]
+impossible since \(P_K/P_L\ge3^{4h}\).
+
+Comparing the two expressions gives
+\[
+ (F_L-F_K)x_L=F_Kc_I+m_I H_K-H_L .
+\]
+If \(F_L\ne F_K\) this forces \(\lgx x_L=O(1+r(T))\).
+Consequently \(c_I=A-m_I A'\) with
+\[
+ A=((F_L-F_K)x_L+H_L)/F_K,\qquad A'=H_K/F_K
+\]
+both of logarithmic height \(O(1+r(T))\), including the case of
+equal slopes. Start a rational trajectory at \(-A\) at
+\(L\), so that it ends at \(-A'\) at \(K\). After clearing
+the two endpoint denominators, every intermediate value
+is integral, by forward iteration with binary denominators
+and backward iteration with ternary denominators.
+The unscaled values have magnitudes at most \(4+|A'|\)
+by the suffix formula. Their negatives at the endpoints
+of each \(V\) therefore give \eqref{eq:kernelcost-split}.
+
+\paragraph{Combining intervals.}
+Keep an inclusion-minimal subcover of \(B\). No position
+belongs to three retained intervals, since among three
+intervals sharing a position one is covered by the others.
+The sum of their lengths is therefore at most \(2T\).
+Each has length at least \(\eta T\), so
+Lemma~\ref{lem:union-copycost} with \(m=\lfloor 2/\eta\rfloor\)
+and the uniform height bound just proved yields the two estimates.
+\end{proof}
+
+\begin{corollary}\label{cor:kernel-starts}
+On a fixed infinite positive path, fix \(\alpha>0\) and
+\(r(T)=o(T)\) as above. Put \(h=\lceil\alpha N\rceil\). Let \(S\subset[N,2N)\)
+consist of all integer starts of qualifying intervals of
+length \(h\) under the hypotheses of
+Theorem~\ref{thm:kernel-union} at \(T=2N+h\).
+If \(S\ne\varnothing\), then
+\[
+    |S|\le\frac{2g-6\alpha}{6+g}N+o(N).
+\]
+If also \(\alpha>2g/(12+g)\), these starts lie in a single interval
+of at most the displayed size. For \(\alpha>g/3\)
+there are no such starts at large \(N\).
+\end{corollary}
+\begin{proof}
+Apply the theorem with \(0<\eta<\alpha/(2+\alpha)\), so that
+\(h\ge\eta T\). When \(S\ne\varnothing\), the union has size at
+least \(h+|S|-1\). When
+\(\alpha>2g/(12+g)\), the bound on the union is strictly less
+than \(2h\) for large \(N\), forcing every pair to overlap.
+Then its size is \(h+\max S-\min S\). The claims follow.
+\end{proof}

@@ -1,0 +1,90 @@
+\section{How far the starting indices must extend}
+\label{sec:lower-support}
+
+We now return to the two minima defined in Section~\ref{sec:setup}.
+Here we count lengths on a single legal path, with a restriction on
+the initial height. The finite word distribution from
+Section~\ref{sec:finite-words} plays no role.
+\medskip
+
+\begin{theorem}\label{thm:lower-support}
+Fix \(\eta,\epsilon>0\). There are \(c>0\) and \(M_0\)
+depending only on these parameters with the following property.
+Let \(M\ge M_0\) be an integer and assume a positive legal
+path through boundary \(M+257\lfloor M/19200\rfloor\).
+For any nonempty set \(J\subseteq\{1,\ldots,M\}\)
+choose integers \(r_L\), \(L\in J\), satisfying
+\[
+ \max\{\eta M,8\lgx(x_0+4)\}\le r_L\le L/19200.
+\]
+Except for at most
+\[
+ \frac{\lgx x_0+\max_{L\in J}(gL-6r_L)}{6+g}+\epsilon M
+\]
+indices \(L\in J\), one has simultaneously for every integer
+\(r_L\le h\le L/19200\)
+\[
+       c h\le d_{\mathbb R}(L,h)\le d_+(L,h)\le256h-1.
+\]
+The upper bound holds at every index in \(J\).
+\end{theorem}
+\begin{proof}
+We use the zero-boundary construction of
+Theorem~\ref{thm:allengths}.
+For
+\[
+   K=\max\{1024,8h,\lceil64\lgx(x_0+4)\rceil\},
+\]
+it gives the required integer vector on \([0,32K)\)
+when \(L\ge2400K\) and the path exists through
+\(L+h+32K\). Here \(K=8h\) for large \(M\), so all these
+conditions hold.
+
+If the lower bound fails with the stated exception allowance
+for every choice of \(c,M_0\), take counterexamples with
+\(M\to\infty\) and \(c\to0\). Let \(S\) consist of all
+indices violating it for at least one admissible \(h\),
+and put \(k=\max S\), \(T=k+r_k\). For every \(L\in S\)
+truncate the corresponding constant interval to
+\[
+               [L,\min(L+r_L,T)).
+\]
+Since \(L\le k\), each length is at least
+\(\min(r_L,r_k)\ge\eta M\). Thus \(\eta M\le T\le 2M\).
+Pass to strictly increasing \(T\), and set \(r(T)\) equal to
+the largest witness index among these intervals at that scale,
+and zero at all other scales. We have
+\(r(T)\le c M/19200=o(T)\) along the sequence.
+Theorem~\ref{thm:kernel-union} now applies with a single function
+\(r\) and length threshold \((\eta/2)T\).
+The union contains \([k,k+r_k)\) and all other starts.
+Consequently
+\[
+ (6+g)(|S|-1+r_k)\le\lgx x_0+g(k+r_k)+o(M).
+\]
+Rearrangement contradicts the excess of \(\epsilon M\).
+\end{proof}
+
+On a fixed infinite positive path, fix \(0<\alpha<1/19200\).
+For every \(\epsilon>0\), some \(c>0\) works for all large
+\(N\) on at least
+\[
+       \left(\frac{6-g+6\alpha}{6+g}-\epsilon\right)N
+\]
+indices \(L\in[N,2N)\), simultaneously for
+\(\lceil\alpha N\rceil\le h\le L/19200\).
+Indeed take \(M=2N\), \(\eta=\alpha/2\),
+\(r_L=\lceil\alpha N\rceil\) and use a smaller error allowance. The fraction before
+subtracting \(\epsilon\) exceeds \(0.7328\).
+
+Alternatively require \(\lceil\alpha L\rceil\le h\le L/19200\).
+The set of \(L\) for which the inequalities in
+Theorem~\ref{thm:lower-support} hold throughout this range, for a
+suitable fixed \(c>0\), has lower natural density at least
+\(6(1+\alpha)/(6+g)-\epsilon\), exceeding \(0.8664\)
+before the error allowance. To see this, apply the theorem
+on \([\theta M,M]\) with \(r_L=\lceil\alpha L\rceil\),
+\(\eta=\alpha\theta\), \(0<\theta<\min(1,\epsilon/3)\)
+and error allowance less than \(\epsilon/3\).
+Neither density estimate asserts a linear lower bound
+when \(h/L\) tends to zero.

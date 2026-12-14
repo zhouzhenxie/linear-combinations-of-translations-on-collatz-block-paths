@@ -1,0 +1,42 @@
+\subsection{Fixed prime sets at all lengths}
+\label{sec:allsizes}
+
+Fix \(\mathcal P\), put \(\mathcal S=\{2,3\}\cup\mathcal P\)
+and let \(N=T+\lgx x_0\). For every nonzero rational \(z\) write
+\[
+  w_{\mathcal S}(z)=\sum_{p\in\mathcal S}(\lgx p)v_p(z).
+\]
+
+\begin{corollary}\label{cor:allsizes}
+Let \(H\ge1\) be a common coefficient bound with
+\(L=\lgx H=o(N)\). Take any number of observations as in
+Theorem~\ref{thm:prefixmass}, each available for every label.
+Group them by the rational value \(m_jz/a\). Within each group
+take the largest joint score and, independently, the largest
+score for each prime in \(\mathcal P\).
+For every fixed \(\epsilon>0\), the groups whose sum of maxima
+is at least \(\epsilon N\) have combined score at most
+\[
+                           \lgx x_T+o(N)
+\]
+as \(N\to\infty\), uniformly over paths and lists obeying
+the given bound, without exceptional scales.
+In particular this bounds the sum when one takes the largest
+\(w_{\mathcal S}(z)\) per group subject to the same threshold.
+\end{corollary}
+
+\begin{proof}
+Use the least dyadic \(B\ge N\). For any fixed number of
+labelled observations the score bound follows by using
+any sufficiently large fixed \(k\) in
+Theorem~\ref{thm:prefixmass}, then letting \(k\) tend to
+infinity after taking the upper limit. Indeed the excluded
+set of scales is finite for each fixed \(k\),
+\(\lgx F\le kL=o(N)\), and \(B/k<2N/k\). We may repeat
+an observation with different labels. If there were at least
+\(\lceil 2/\epsilon\rceil\) qualifying groups, that many
+groups with their maximizing entries for each of the
+\(1+M\) labels would contradict the fixed-list bound,
+since \(\lgx x_T\le N\). Thus all qualifying groups use a
+bounded list of maximizers, proving the claim.
+\end{proof}

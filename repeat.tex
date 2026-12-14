@@ -1,0 +1,300 @@
+\section{Prime factors outside a fixed set across many lengths}
+\label{sec:repeat-height}
+
+We now fix the prime set. The growth restrictions on the support
+and coefficient sizes are weaker than in the growing-set application,
+and we also count distinct normalized values.
+Fix a single infinite positive path. Put \(\rho=\lgx3\),
+\(E_j=\lgx D_j,\ J_j=\log_3P_j,\ W_j=\rho J_j\),
+\(G_j=W_j-E_j\) and \(g=5\rho-7\).
+Fix a finite set \(\mathcal S\) of primes containing two and three.
+For a nonzero rational \(u\) with denominator a power of three put
+\[
+             \mu(u)=\lgx |u|-\sum_{p\in\mathcal S}(\lgx p)v_p(u).
+\]
+This is the logarithm of the part of its reduced numerator
+supported outside \(\mathcal S\). Fix nonnegative bounds
+\(d(L),H(L)\), with \(d(L)\) integral and \(d(L)+H(L)=o(L)\).
+For each \(L\ge1\) allow \emph{all} integer vectors \(z\)
+supported in \([0,d(L)]\) with
+\(\lgx(1+\|z\|_\infty)\le H(L)\).
+Use the notation of \eqref{eq:interpolate-total}. In particular,
+\[
+ Z_L(z)=X(z)+U_L(z),\qquad F(z)=\sum_i z_i S_i .
+\]
+For a zero boundary sum the total \(Z_L(z)\) equals the
+translation sum \(U_L(z)\). We allow the support and coefficients
+to change with the length, without any bound on the number of
+vectors considered.
+
+\begin{theorem}\label{thm:repeat-height}
+Fix \(0<a<1\). Take all records \((L,z)\) with \(F(z) Z_L(z)\ne0\)
+and \(\mu(Z_L(z))\le aG_L\).
+Write \(\mathcal E_a\) for their lengths, and group records
+by equality of \(Z_L(z)/F(z)\). Up to length \(T\) let \(K_a(T)\)
+be the number of groups. Then
+\[
+ \limsup_{T\to\infty}\frac{K_a(T)}{\ln T}
+       \le\frac1{\ln(1/a)},\qquad
+ \limsup_{T\to\infty}\frac{\#(\mathcal E_a\cap[1,T])}{T}
+       \le\frac{g}{6+g}<0.1336 .
+\]
+Furthermore,
+\[
+ \limsup_{T\to\infty}\frac1{\ln T}
+       \sum_{\substack{1\le L\le T\\ L\in\mathcal E_a}}\frac1L
+            \le\frac{\ln(1+g/6)}{\ln(1/a)}.
+\]
+In particular replacing \(aG_L\) in the selection by any
+prescribed \(o(L)\) bound gives zero upper logarithmic
+density and only \(o(\ln T)\) groups up to \(T\).
+\end{theorem}
+
+\subsection{Moving the coefficients to the terminal boundary}
+
+By \eqref{eq:interpolate-total},
+\[
+                 Z_L(z)=m_L(F(z)x_L+H_L(z)).
+\]
+The denominators of \(F(z),H_L(z)\) divide
+\(2^{E_d}3^{J_{L+d}-J_L}\) for \(d=d(L)\), and
+their absolute values are at most \(4(d+1)2^{H(L)+d}\).
+Thus they have logarithmic height \(o(L)\), even for the
+whole growing support.
+
+For \(F(z)=0\) this gives \(|Z_L(z)|\le2^{-G_L+o(L)}\).
+Otherwise put \(y=-H_L(z)/F(z)\). Then \(y\) has logarithmic
+height \(o(L)\) and
+\[
+ R=Z_L(z)/F(z)=m_L(x_L-y).
+\]
+Here \(x_0\le m_Lx_L\le x_0+4\) and
+\(m_L y=O(2^{-G_L+o(L)})\), so \(R\) is bounded above
+and away from zero uniformly for large \(L\). Since
+\(w_{\mathcal S}(m_L)=-G_L\),
+\(w_{\mathcal S}(F(z))=o(L)\) and \(\lgx|Z_L(z)|=o(L)\),
+we obtain
+\begin{equation}\label{eq:outside-weight}
+ \mu(Z_L(z))=G_L-w(L,y)+o(L),\qquad
+ w(L,y)=\sum_{p\in\mathcal S}(\lgx p)v_p(x_L-y).
+\end{equation}
+Here each of the weighted orders in \(w\) is at least
+\(-o(L)\) by the height of \(y\).
+The selected records therefore have \(w(L,y)\gg_a L\).
+
+\subsection{One estimate for all the groups}
+
+For every group \(R\) present up to \(T\) let \(s_R\)
+and \(t_R\) be its first and last lengths up to \(T\).
+At the latter use any one representative, writing \(w_R\)
+for its weight. We show
+\begin{equation}\label{eq:repeat-joint}
+                  \sum_R w_R\le G_T+o(T).
+\end{equation}
+We deduce this estimate from Corollary~\ref{cor:allsizes}.
+For each representative at \(t=t_R\), write \(y=-b_R/q_R\)
+in lowest terms with \(q_R>0\). The integer observation
+\(V_R=q_R x_t+b_R\) is nonzero. Its coefficients obey
+\[
+  \lgx\max(q_R,|b_R|)\le C(1+d(t)+H(t)).
+\]
+Indeed the common denominator used for \(F(z),H_t(z)\)
+has logarithm at most \((7+5\rho)d(t)\). Thus for \(t\le V\)
+the maximum of the displayed bound over \(1\le t\le V\)
+is \(o(V)\), independently of the choice of representatives.
+Moreover,
+\[
+ m_t V_R/q_R=R,\qquad
+ w_{\mathcal S}(V_R)=w_R+w_{\mathcal S}(q_R)\ge w_R.
+\]
+Thus different groups give different normalized values.
+Fix \(0<\eta<1\) and first keep \(\eta T\le t_R\le T\).
+By \eqref{eq:outside-weight},
+\(w_R\ge (1-a)G_t-o(t)\). Since \(G_t\ge t\lgx\lambda\),
+the score exceeds \(\epsilon(T+\lgx x_0)\) for all sufficiently
+large \(T\), with \(\epsilon=(1-a)\eta\lgx\lambda/4\).
+The corollary bounds the sum of these scores, hence also that
+of the corresponding \(w_R\), by \(\lgx x_T+o(T)=G_T+o(T)\).
+
+For representatives below \(\eta T\), split the range into
+dyadic bands \((V/2,V]\). On each band use the same corollary
+with terminal index \(\lfloor V\rfloor\) and the fixed threshold
+parameter \((1-a)\lgx\lambda/8\), restricting the observations
+to the given representatives. The bound is \(O_a(V)\), and
+each retained weight is \(\gg_a V\) for large \(V\). Consequently
+there are \(O_a(1)\) representatives in each such band, with a
+bounded total contribution from the finitely many small indices.
+Their combined weight below \(\eta T\) is \(O_a(\eta T)+O(1)\).
+Letting \(\eta\) tend to zero proves \eqref{eq:repeat-joint}.
+The same bands give \(\sum_R t_R=O_a(T)\), so errors uniform
+of size \(o(t_R)\) sum to \(o(T)\).
+
+\subsection{Counting lengths and distinct normalized values}
+
+Equality of \(R\) at the two ends gives
+\[
+              W_{t_R}-W_{s_R}\le w_R+o(t_R)
+\]
+since \(v_3(x_{t_R}-y_{t_R})=J_{t_R}-J_{s_R}
++v_3(x_{s_R}-y_{s_R})\) and all negative orders
+have sublinear size. Thus the sum of the ternary weights
+of letters at the selected lengths below \(T\) is at most
+\(G_T+o(T)\). Indeed, the intervals \([s_R,t_R)\) and their
+\(O_a(\ln T)\) right endpoints cover these lengths by the
+dyadic count above. Writing \(I=\mathcal E_a\cap[1,T)\) and
+subtracting the growth on those letters gives
+\[
+ 6|I|\le E(I)\le G([0,T)\setminus I)+o(T)
+          \le g(T-|I|)+o(T).
+\]
+This proves the upper natural density bound. The same two-end inequality and
+\(w_R\le G_{t_R}+o(t_R)\) give
+\[
+ E_{t_R}-E_{s_R}\le G_{s_R}+o(t_R),\qquad
+              t_R\le(1+g/6+o(1))s_R .
+\]
+In particular no single group persists at unbounded lengths.
+
+Put \(V(T)=\sum_R G_{t_R}\), a nondecreasing function.
+Equations \eqref{eq:outside-weight} and \eqref{eq:repeat-joint} yield
+\((1-a)V(T)\le G_T+o(T)\).
+At a length \(T\) introducing a new group, \(V(T)\ge G_T\)
+and \(V(T)-V(T-1)\ge G_T\). At most one new group is
+introduced for large \(T\) if \(a<1/2\); for larger \(a\)
+one must count simultaneous introductions with multiplicity.
+In general if \(b\ge1\) groups first appear at \(T\), then
+\[
+ \frac{V(T-1)}{V(T)}
+       \le1-b(1-a)+o(1)\le a^b+o(1)
+\]
+by Bernoulli's inequality, with \(b=O_a(1)\).
+Once \(V(T-1)>0\), a simultaneous introduction thus gives
+\(\ln V(T)-\ln V(T-1)\ge b\ln(1/a)-o(1)\), since \(b\) is bounded.
+There are only \(O_a(\ln T)\) such steps up to \(T\) by the
+dyadic count. Summing, using monotonicity on the other steps
+and \(V(T)=O_a(T)\), gives the asserted count.
+Each group contributes at most
+\(\ln(1+g/6)+o(1)\) to the harmonic sum of its lengths
+as its first length tends to infinity. This proves the
+logarithmic density statement. For sublinear cutoffs use
+every fixed \(a>0\) and then let \(a\) decrease to zero.
+\hfill\(\square\)
+
+\subsection{Separated coincidences and the forced zero sums}
+
+A consequence concerns arbitrary pairs of lengths \(s<t\le T\)
+with \(t-s\ge\eta s\) for fixed \(\eta>0\). Here and below write \(U_j^*=Z_j(z^{(j)})\) and
+\(A_j^*=F(z^{(j)})\) for the vector used at an endpoint \(j\).
+Use all the
+allowed nonzero totals with nonzero \(F(z)\), now without a
+condition on \(\mu\). Whenever their ratios \(Z_L(z)/F(z)\)
+at the two lengths agree, mark \([s,t)\). Different pairs
+may use different vectors, even at their two ends.
+For the union \(I_T\) of all marked intervals,
+\[
+   \sum_{i\in I_T}(W_{i+1}-W_i)\le G_T+o_\eta(T),\qquad
+   |I_T|\le\frac{g}{6+g}T+o_\eta(T).
+\]
+Indeed \(w(t,y_t)\ge W_t-W_s-o(t)\), so \eqref{eq:outside-weight} gives
+\(E_t-E_s\le G_s+o(t)\) and hence \(t=O(s)\).
+At the other end \(w(s,y_s)\ge E_t-E_s-o(s)\), since
+\(v_2(x_s-y_s)=E_t-E_s+v_2(x_t-y_t)\).
+Both weights are thus bounded below by a positive fraction
+of the respective growth for large \(s\). They qualify for
+one fixed \(a<1\), and each marked interval is inside its
+group's span. Bounded \(s\) gives only bounded \(t\) by the
+same inequalities. Apply the preceding proof.
+For the same vector at both ends this estimate requires no
+equalities at any intervening length.
+
+Fix \(K>1\) and \(0<\delta<\lgx\lambda\) before forming the
+union. We may also mark the following pairs simultaneously,
+still requiring \(t-s\ge\eta s\).
+\begin{itemize}
+\item The unnormalized totals \(U_s^*,U_t^*\) are equal,
+even with different vectors.
+\item We have \(t\le Ks\) and the numerators of
+\(U_s^*,U_t^*\) have the same absolute part outside
+\(\mathcal S\). More generally, still with \(t\le Ks\),
+write \(P_j^*=2^{\mu(U_j^*)}\)
+for that part at \(j=s,t\).
+It suffices that
+\[
+        P_s^*P_t^*/\gcd(P_s^*,P_t^*)^2\le 2^{G_s-\delta s}.
+\]
+\end{itemize}
+Here the same nonvanishing assumptions apply. In the first
+case, \(v_2(U_t^*)\ge E_t-o(t)\) and
+\(\rho v_3(U_s^*)\ge-W_s-o(s)\) by the terminal formula.
+The common value has denominator a power of three and
+\(\lgx|U_s^*|=o(s)\). Hence \(E_t\le W_s+o(s)+o(t)\),
+so \(t=O(s)\) in this case too.
+
+Bounded first lengths thus contribute only \(O(1)\) letters.
+For \(s\to\infty\) let \(A_s^*,A_t^*\) denote the two slope sums.
+Write \(U_s^*/U_t^*\) as a signed unit supported on \(\mathcal S\)
+times \(a'/b'\), where \(a',b'\) are coprime positive integers
+supported outside \(\mathcal S\). Their product is at most
+\(2^{G_s-\delta s}\), with product one for equal parts.
+The ratio has logarithmic height \(O(s)\), and
+\[
+ U_s^*/U_t^*-A_s^*/A_t^*=O(2^{-G_s+o(s)}).
+\]
+Indeed \(m_jx_j\) approaches its positive limit with error
+at most \(4m_j\), and \(U_j^*/A_j^*\) differs from \(m_jx_j\)
+by \(2^{-G_j+o(j)}\) in absolute value. The ratio \(A_s^*/A_t^*\)
+has logarithmic height \(o(s)\). Put
+\(u=U_s^*/U_t^*\), \(v=A_s^*/A_t^*\).
+At primes in \(\mathcal S\) use the two coordinate forms,
+and at infinity use the difference and the second coordinate.
+The product for the first coordinate over all these places
+is \(a'/b'\), while \(|u|_\infty=2^{o(s)}\). Hence
+\[
+ |u-v|_\infty |v|_\infty\prod_{p\in\mathcal S}|u|_p|v|_p
+ \le (a'/b')2^{-G_s+o(s)} .
+\]
+Multiplying the pair by the least common denominator costs
+the square of its part outside \(\mathcal S\), at most
+\((b')^2 2^{o(s)}\). Passing to a primitive integer pair
+cannot increase the product. It is therefore at most
+\(a'b'2^{-G_s+o(s)}\le 2^{-\delta s+o(s)}\).
+The maximum norm of the primitive pair is \(2^{O(s)}\).
+After division by the squared local maximum norms this
+gives the inequality of the Subspace Theorem
+\cite[(1.1)]{EF} for some fixed positive exponent.
+An infinite sequence with \(u\ne v\) would thus have a
+fixed quotient \(u/v\) along a subsequence, whereas
+\(u/v\to1\). Hence the normalized values agree eventually.
+
+The product test itself did not require a lower bound on
+\(t-s\). When the normalized values differ and \(s<t\le Ks\),
+it follows for every fixed \(\delta\) as above that
+\[
+ 2\lgx\gcd(P_s^*,P_t^*)\le
+ \lgx P_s^*+\lgx P_t^*-G_s+\delta s
+ \le G_t+\delta s+o(t),
+\]
+using \(\lgx P_j^*\le G_j+o(j)\).
+Letting \(\delta\) decrease to zero gives
+\(\lgx\gcd(P_s^*,P_t^*)\le G_t/2+o(t)\).
+
+\paragraph{Application to the positive constant windows.}
+Fix \(h=h(L)=o(L)\) on one infinite positive path, and consider
+the vectors of Theorem~\ref{thm:allengths}. Its parameter
+\(K=\max\{1024,8h,\lceil64\lgx(x_0+4)\rceil\}\)
+is \(o(L)\). Thus \(d=32K\) and \(H=507K\) give common
+sublinear envelopes for the starting indices and coefficient
+bit lengths. The positive totals exceed \(2^{-225K}\).
+If \(F(z)=0\), the terminal formula would give
+\(|Z_L(z)|\le2^{-G_L+o(L)}\), which is too small.
+For every fixed \(0<a<1\), on at least
+\[
+              \left(1-\frac{2g}{6+g}\right)N-o(N)
+\]
+lengths \(L\in[N,2N)\), every such vector has numerator part
+outside \(\mathcal S\) larger than \(2^{aG_L}\).
+Indeed the construction applies at every sufficiently large
+length, and Theorem~\ref{thm:repeat-height} bounds the total
+number of exceptional lengths up to \(2N\).
+This estimate is compatible with constancy on intervals of
+sublinear width.

@@ -1,0 +1,317 @@
+\section{Prime powers over all scales of a block path}
+\label{sec:primecost}
+
+The next three sections establish the prime-factor estimates
+for the totals \(Z_j(z)\) in \eqref{eq:interpolate-total}.
+We first control prime powers at several positions.
+Section~\ref{sec:prefixmass} combines scores for several primes.
+Section~\ref{sec:repeat-height} applies the resulting bound to the
+vectors of Theorem~\ref{thm:allengths}. These arithmetic refinements
+are independent of the proof of Theorem~\ref{thm:lower-support}.
+
+For a fixed nondegenerate integer linear recurrence, Bugeaud and
+Evertse \cite[Theorem~1.1]{BEparts} estimate the part of each
+sufficiently late term supported on a fixed finite set of primes.
+Our recurrence in Section~\ref{sec:kernelcost} is local and can
+vary with the interval. We make no recurrence assumption on the
+integer boundaries.
+
+For odd Collatz states, \cite[\S2, (10)--(13)]{WeaverReturns}
+bounds prime powers common to two states and removes one
+maximum per prime. Its Theorem~7, (35c), already gives retention
+of asymptotically all logarithmic height outside a fixed finite
+prime set in natural time density on a nonperiodic positive
+orbit. This applies to the unshifted boundaries of an infinite
+path here, since consecutive boundaries are four or five odd
+steps apart. A harmonic estimate for divisors drawn from a
+moving window appears in \cite[Theorem~6]{DivisorReuse}.
+We allow the affine observation to vary with both the boundary
+and the prime in Theorem~\ref{thm:primecost}. For translation
+sums, Theorem~\ref{thm:repeat-height} also counts distinct
+normalized values across all the allowed vectors.
+
+Use the original integer boundaries \(x_i\). Fix an interval
+of \(N\) consecutive boundaries, a finite set \(\mathcal P\)
+of \(M\ge1\) primes at least five, and an integer \(H\ge1\).
+For each prime \(p\) and each boundary in the interval take
+at most one observation
+\[
+ L_{ip}=(\lgx p)v_p(a x_i+b),\qquad
+      1\le a\le H,\quad |b|\le H,\quad a x_i+b\ne0,
+\]
+with integer coefficients chosen independently. Write
+\(m_i=1/S_i\) for the reciprocal prefix slope. For each prime,
+group the observations with identical
+\(m_i(x_i+b/a)\), keeping a largest observation in each group.
+Let \(\mathcal E_p\) be the sum of those retained, less their
+maximum, with value zero for an empty list.
+For \(0\le2b\le a\) no grouping is needed, since
+\(c_W>4/5\) on nonempty words.
+
+\begin{theorem}\label{thm:primecost}
+For large \(N\) put \(R=\ln\ln N/\ln\ln\ln N\).
+Uniformly in all the data, with absolute effective constants,
+\[
+ \sum_{p\in\mathcal P}\mathcal E_p\ll N\left(
+     M\lgx H + \frac{(1+M/R)\ln N}{\ln(2+R/M)}
+                                  \right).
+\]
+\end{theorem}
+
+For \(a=1,b=0\) this bounds the logarithm to base two of the
+product of the \(\mathcal P\)-parts divided by their least common
+multiple. No order threshold is imposed. Here we use one twisted
+height system with several forms per prime. A ternary divisibility
+test shows that the forms retain their rank on any candidate
+exceptional subspace containing the sample.
+
+\subsection{A simultaneous finite-sample bound}
+
+\begin{lemma}\label{lem:primecost}
+Fix \(\mathcal P\) and an integer \(m\ge2\), and put \(D=Mm\).
+Except for at most \(\exp(CD\ln(2D))\) integers \(n\ge0\)
+depending only on \(\mathcal P,m\), the following holds.
+Put \(B=2^n\) and require
+\[
+                     B\ge 2^{16D}D^{10}(1+\lgx H).
+\]
+In any interval of index span at most \(B\), choose at most \(m\)
+observations per prime. Then
+\(\sum_p\mathcal E_p\le12 B\).
+\end{lemma}
+
+\begin{proof}
+Suppose the sum exceeds \(12B\). After grouping, remove
+observations below \(B/(2D)\), and discard any primes left
+with fewer than two observations. This loses at most \(B/2\)
+in total excess. For each remaining prime mark a largest
+observation as its anchor.
+
+Let \(F\) be the product of the coefficients \(a\) of the
+remaining observations. Merge identical values of
+\(m_i(x_i+b/a)\) across different primes, keeping an arbitrary
+representative for each such value, but retaining all factors
+of \(F\). Order the representatives by index, with ties arbitrary.
+Write \(s_0,\ldots,s_d\) for their indices, with shifts
+\(\theta_j=b/a\). Thus \(1\le d<D\).
+Set \(P_*=P_{[s_0,s_d)}\) and
+\[
+ Y_j=\frac{m_{s_j}}{m_{s_0}}(x_{s_j}+\theta_j),\qquad
+ U_j=FP_*(Y_{j+1}-Y_j)\quad(0\le j<d).
+\]
+Every \(FP_*Y_j\) is integral. At a node used by \(p\)
+its \(p\)-order times \(\lgx p\) is at least the corresponding
+observation, even if the node's representative changed. For
+\(i<j\), write \(W=[s_i,s_j)\), allowing the empty word with
+\(P_W=D_W=1,c_W=0\), and put
+\[
+ N_{ij}=FP_W(c_W+m_W\theta_j-\theta_i).
+\]
+This nonzero integer satisfies
+\[
+ |N_{ij}|\le6HFP_W,\qquad
+ FP_*(Y_j-Y_i)=D_{[s_0,s_i)}P_{[s_j,s_d)}N_{ij}.
+ \tag{*}
+\]
+In particular all \(U_j\) are nonzero, have absolute value
+at most \(6HFP_*\le2^{9B}\) by the real difference formula,
+and satisfy
+\[
+ 1\le |U_j|_\infty |U_j|_2 |U_j|_3\le |N_{j,j+1}|,\quad
+ \prod_{j<d}|U_j|_\infty |U_j|_2 |U_j|_3
+           \le (6HF)^d P_*\le 2^{9B}.
+\]
+We used \(F\le H^D\) and \(P_*\le3^{5B}\).
+
+At each prime \(p\) use the linear forms giving
+\(FP_*(Y_j-Y_{i_p})\) for the nodes of that prime other than
+the anchor \(i_p\). These are signed interval sums in the
+coordinates \(U\), with binary logarithms of their
+\(p\)-absolute values at most the negatives of their
+observations. They are independent and extend to a unimodular
+basis by adding coordinate forms. Indeed the edges to the
+anchor form a tree on these nodes. Join the remaining
+components by adjacent edges to get a spanning tree.
+Its oriented differences recover all adjacent differences
+integrally. Use coordinate forms at all other places.
+If \(d=1\), the prime orders on the single coordinate already
+exceed its logarithmic size, which is impossible.
+
+\paragraph{Twisted heights.}
+Apply Evertse and Ferretti \cite[Theorem~2.3]{EF} over
+\(\mathbb Q\) in dimension \(d\). For the coordinate forms
+at infinity, two and three, and for the selected differences
+at the extra primes, let \(a_{iv}\) be
+\(B^{-1}\lgx |L_i^{(v)}(U)|_v\) rounded upwards to a
+multiple of \(1/(100D)\). Give all other forms weight zero.
+Each weight belongs to \([-10,10]\), since the nonzero integer
+evaluations have magnitude at most \(d2^{9B}\).
+There are fewer than \(4D\) recorded weights, and
+\[
+ \sum_{i,v}a_{iv}=-A,\quad A>2,\qquad
+             \sum_{v=\infty,2,3}a_{iv}\ge0
+                 \quad\mbox{for every coordinate }i.
+\]
+Indeed the unrounded total is below \(9-11.5\).
+
+Subtract the local mean at every place and divide by \(100D\)
+to get weights \(c_{iv}\). Their local sums vanish, and
+the sum of their local maxima is at most
+\(20(M+3)/(100D)\le1\). There are at most \(2D\) distinct
+forms. Thus \cite[(2.4)--(2.10)]{EF} applies with form bound
+\(2D\), determinant product one and
+\(\delta=1/(100D^2)\). With \(Q=2^{100DB}\), the twisted
+height in \cite[(2.13)]{EF} is at most
+\(2^{-BA/d}\le Q^{-\delta}\), by the upper rounding.
+
+\paragraph{Why the exceptional subspace cannot contain this vector.}
+Let \(T\) be the proper exceptional subspace from
+\cite[(2.21)]{EF}. Its weight is nonnegative by comparison
+with the zero space. By \cite[Proposition~17.5]{EF},
+its Euclidean height is at most
+\((\sqrt d)^{4^d}\), since all forms have coefficient vectors
+with Euclidean norm at most \(\sqrt d\).
+
+Suppose \(U\in T\) and let \(r=\dim T\). Each prime's selected
+differences remain independent on \(T\). To prove this,
+replace its anchor differences by the consecutive differences
+in the order of its own nodes. These two lists are related by
+an invertible integral transformation. If the latter list were
+dependent on \(T\), it would admit a nonzero integer relation
+there with every coefficient at most \(2^{K_0}\) in magnitude,
+where \(K_0=2^{6D}D^3\). Indeed a rational subspace has a
+basis of integer vectors with entries bounded by its Euclidean
+height. To see this, row reduce in a pivot minor and multiply by
+the corresponding primitive Pl\"ucker coordinate, so that the
+entries are signed primitive minors or zero. Apply Cramer's
+rule to a minimal dependence of the forms evaluated on this
+basis. The coefficients are bounded by
+\(d!(d(\sqrt d)^{4^d})^d\le2^{K_0}\).
+
+Evaluate at \(U\), and let \((i,j)\) be the last consecutive
+pair of nodes of that prime with nonzero coefficient \(u\).
+In \((*)\) for this pair the factor \(P_{[s_j,s_d)}\)
+divides all earlier differences, and after dividing by it
+the earlier differences are all divisible by \(P_W\).
+Since \(D_{[s_0,s_i)}\) is coprime to \(P_W\), we get
+\(P_W\mid uN_{ij}\). Also
+\(p^{v_p(N_{ij})}\ge2^{B/(2D)}\) by the two observations
+and \((*)\). As \(p\ne3\),
+\[
+      P_W 2^{B/(2D)}\le |uN_{ij}|
+                      \le2^{K_0}6HFP_W,
+\]
+contrary to the cutoff on \(B\).
+
+At infinity, two and three take the same coordinate basis
+on \(T\). Its sum of uncentered weights is at most that of
+all coordinates there, since each omitted coordinate has
+nonnegative three-place sum. At each extra prime use all
+the selected differences, extending to a basis on \(T\)
+with the zero-weight forms of the local system. The
+restricted weight in \cite[(2.19)--(2.20)]{EF} is a minimum
+over such bases at each place. After centering, this gives
+\[
+              w(T)\le\frac{-A+r A/d}{100D}<0,
+\]
+a contradiction.
+
+\paragraph{Counting exceptions.}
+Fix the forms and rounded weights. Since \(U\notin T\), we can
+use \cite[(2.22)--(2.25)]{EF}. For a bound \(R_0\) on the
+number of distinct forms, put
+\[
+ C_0=\max\{H_{\mathcal L}^{1/R_0},d^{1/\delta}\},
+ \qquad \omega=\delta^{-1}\ln(3R_0).
+\]
+For \(Q\ge C_0\) the possible parameters lie in \(m_0\)
+intervals of the form \([Q_i,Q_i^\omega)\), where
+\[
+ m_0\ll 4^d d^{10}\delta^{-2}\ln(3R_0/\delta).
+\]
+Here \(H_{\mathcal L}\le d^{d/2}\) by integrality and
+Hadamard's inequality in \cite[(2.12)]{EF}.
+With \(R_0=2D\) we have \(C_0\le D^{100D^2}<Q\),
+\(\exp(O(D))\) intervals and \(\omega\ll D^2\ln(2D)\).
+Since \(\lgx Q=100D\cdot 2^n\) doubles at each step,
+each interval contains at most \(1+\lgx\omega\) such indices.
+The ordering, prime incidences, anchors and form lists have
+at most \(\exp(O(D\ln(2D)))\) patterns, by assigning at most
+\(D\) labelled observations to nodes and choosing the anchors.
+Complete the local bases deterministically. The rounded
+weights also have at most \((2001D)^{4D}\) patterns.
+This proves the lemma.
+\end{proof}
+
+\subsection{Summing without a precision threshold}
+
+\begin{proof}[Proof of Theorem~\ref{thm:primecost}]
+For two retained observations at distinct indices \(i<j\)
+of the same prime, the smaller is at most
+\(11(j-i)+2\lgx H\). Indeed use \((*)\) with just those
+two observations and \(F\le H^2\), bounding
+\(F|c_W+m_W\theta_j-\theta_i|\le6H^2\)
+by expanding the two shifts. Consequently in a sample of
+at most \(m\) retained observations in a span \(B\) the
+excess is \(O(B\ln m+m\lgx H)\). The \(j\)-th largest
+for \(j\ge2\) is at most \(11B/(j-1)+2\lgx H\) by the
+nearest pair among the top \(j\).
+
+First take any \(m\ge2\) with \(D=Mm\le cR\) for a small
+absolute \(c>0\). Pad the interval with empty slots to
+the next power of two. At widths increasing from one by
+the largest power of two at most \(m\), ending with the
+full padded width, take one maximum from every nonempty
+child per prime. Apply the sample lemma to these lists in
+each parent whenever its width \(B\) is admissible.
+They were already grouped globally, so each sample excess
+equals the sum of child maxima less the parent maximum.
+Summing telescopes to the desired total.
+
+An admissible width costs \(O(N)\), hence all such widths
+cost \(O(N\ln N/\ln m)\). For the rest use the harmonic bound.
+The terms \(m\lgx H\) cost \(O(NM\lgx H)\) in all, since the
+sum of \(m/B\) over widths with children is bounded.
+The terms \(B\ln m\) on exceptional widths cost at most
+\[
+ O\big(NM\ln m\exp(CD\ln(2D))\big)=O(N\sqrt{\ln N})
+\]
+by choosing \(c\) small. On widths below the initial cutoff
+they cost
+\(O(NM(D+\ln(1+\lgx H)))\), by counting widths.
+The \(NMD\) term is also \(O(N\sqrt{\ln N})\).
+This proves the claimed bound for
+\(M\le cR/2\), taking \(m=\lfloor cR/M\rfloor\).
+For larger \(M\), partition the primes into groups of size
+at most \(\lfloor cR/2\rfloor\), and take \(m=2\) for each.
+\end{proof}
+
+\begin{corollary}\label{cor:primecost}
+On any fixed positive infinite path put
+\(R_i=\ln\ln i/\ln\ln\ln i\) for large \(i\), and let
+\(f(i)\to\infty\) be positive. Along a set of indices of
+natural density one,
+\[
+ \sum_{5\le p\le iR_i/f(i)}
+       \max_{1\le a\le\exp(\ln i/R_i),\ 0\le2b\le a}
+            (\lgx p)v_p(a x_i+b)=o(i).
+\]
+The sum is over primes and the maximum over integers.
+In particular the primes up to this cutoff together
+contribute \(o(i)\) bits to \(x_i\) on that set.
+\end{corollary}
+\begin{proof}
+On \([N,2N)\) take the largest coefficient cutoff and the
+union of the prime sets. Then \(\lgx H=O(\ln N/R)\) and
+\(M=o(NR/\ln N)\) by \(\pi(y)\ll y/\ln y\), splitting at
+\(\sqrt N\). Take each maximizing observation. Grouping is
+unnecessary and each omitted maximum is \(O(N)\) by growth.
+Write \(T_N\) for the sum of the displayed prime sums over
+\([N,2N)\). The theorem gives \(T_N=o(N^2)\). When \(T_N>0\),
+at most \(\sqrt{T_N}=o(N)\) indices have prime sum exceeding
+\(\sqrt{T_N}\). Discard those indices in each dyadic interval.
+The remaining indices have natural density one and prime sum
+\(o(i)\).
+Finally all positive-index boundaries on the infinite path
+are odd and prime to three.
+\end{proof}

@@ -1,0 +1,258 @@
+\section{A bound for copies and intervals with rational endpoint data}
+\label{sec:copycost}
+
+For a word \(U\) put \(E(U)=\lgx D_U\), \(W(U)=\lgx P_U\) and
+\(G(U)=W(U)-E(U)\). Extend the three weights to sets of positions
+by summing over their letters. The largest single-letter value
+of \(G\) is \(g=5\lgx3-7\).
+Write \(\operatorname{ht}(a/b)=\lgx\max(|a|,b)\) for a rational
+number in lowest terms with \(b>0\).
+
+A copy compares equal-length factors at starts \(i\) and \(i+a\),
+where \(a>0\). Its target is the later interval. We allow overlaps
+and specify the number of permitted mismatches separately.
+A single exact copy with target \(I=[s+a,s+a+l)\) already satisfies
+\(2^{E(I)}\mid x_{s+a}-x_s\). This is the repeated-parity argument
+in Dubickas \cite[proof of Theorem~5, pp.~249--250]{Dubickas}.
+Since the boundaries increase,
+\[
+ E(I)\le\lgx(x_0+4)+G([0,s+a)).
+\]
+For several copies, summing these inequalities can count the same
+growth many times. The lemma below counts each covered position once.
+For a different comparison, \cite[Theorems~1 and~3]{Islands}
+allows two equal-length parity words to differ on intervals of
+equal local Hamming weight. A single replacement of \(A\) by \(B\)
+changes both the parity length and the weight.
+
+The use of repetitions in conjunction with the Subspace Theorem
+has a precedent in the study of digit expansions.
+Adamczewski, Bugeaud and Luca \cite[Theorem~1]{ABL} give a
+transcendence criterion for integer-base expansions with repetitions near the beginning.
+Adamczewski and Bugeaud \cite[Theorems~1 and~5]{AB} relate
+such criteria to the number of distinct factors.
+Here we estimate the length of a union of later occurrences
+inside a finite prefix, with weights determined by the slopes
+and an explicit contribution from the initial integer.
+
+\begin{lemma}\label{lem:union-copycost}
+Fix nonnegative integers \(m,k_0\) and a function \(R(T)=o(T)\).
+In a legal prefix of length \(T\), let \(B\) be a union of
+at most \(m\) intervals. Each interval is either a copy target
+with at most \(k_0\) mismatches, both factors in the prefix,
+or an interval \(I\) satisfying the following condition.
+For each nonempty subinterval \(V\subseteq I\) there are rationals
+\(A,A'\), allowed to depend on \(V\), with
+\begin{equation}\label{eq:kernelcost-split}
+ c_V=A-m_V A',\qquad
+ \max\{\operatorname{ht}(A),\operatorname{ht}(A')\}\le R(T).
+\end{equation}
+Then, uniformly over the path, its positive start and these choices,
+\[
+ W(B)\le\lgx x_0+G([0,T))+o(T),\qquad
+ (6+g)|B|\le\lgx x_0+gT+o(T).
+\]
+\end{lemma}
+
+The copy case overlaps with a lemma in the author's unpublished
+draft on initial heights and repeated factors. That draft and an
+earlier version on boundary relations also use the partition
+argument below. We include the full proof, treating rational
+endpoint data and copies together.
+The proof uses a method also present in Weaver's finite descent
+argument \cite[Sections~5--8, especially (10) and (14)]{Weaver173}.
+We pass to a subsequence to fix the multiplicative relations between
+slopes, compare the real growth of distinct monomials and shift
+linear forms through a finite set of products at the prime two.
+Weaver starts from a bound on the number of distinct parity factors.
+Here we assign a cost \(W(U)\) to each distinct piece in a partition
+and then estimate the weight of the union of the targets.
+
+\begin{proof}
+\emph{Reduction to a partition.}
+Call a word special if all its nonempty factors admit
+\eqref{eq:kernelcost-split} with the same height bound \(R(T)\).
+This property passes to subwords and depends only on the letters.
+For any partition into a bounded number of nonempty words, let
+\(\mathcal D\) be the set of distinct nonspecial words used.
+We shall prove
+\begin{equation}\label{eq:union-parse}
+ E([0,T))\le \lgx x_0+\sum_{U\in\mathcal D} W(U)+o(T).
+\end{equation}
+
+First we explain the partition to which this estimate will be applied.
+Cut each comparison at its mismatches and discard the mismatched
+positions, leaving at most \(m(k_0+1)\) exact comparisons.
+Fix \(0<\tau<1\). For each exact target \([i+a,i+a+n)\)
+set \(d=a\lceil\tau T/a\rceil\) and retain just
+\([i+d,i+a+n)\), interpreted as empty if \(d\ge a+n\).
+Iterating the original equality shows that every retained letter
+equals the letter \(d\) places earlier. The total loss is at most
+\(mk_0+m(k_0+1)\tau T\).
+
+Cut at \(0,T\), at all retained target endpoints and at both ends
+of each interval of the second kind. Close the cuts under adding
+any of the displacements \(d\) while remaining in \([0,T]\).
+The number of cuts is bounded in terms of \(m,k_0,\tau\), since
+each addition advances by at least \(\tau T\).
+For each elementary interval in the retained targets fix one
+covering displacement. Moving that interval back by its displacement
+places the image inside a single elementary interval.
+Indeed an interior cut of the image would translate to an interior
+cut of the original interval. Repeat on the image, using the displacement fixed for its
+containing interval whenever possible. After at most
+\(1/\tau\) moves the image lies outside the retained targets.
+
+Partition the complement of those targets further at the endpoints
+of all final images. For each retained elementary interval fix
+one chain of moves and pull back the subdivision of its final
+image by the composite translation. The resulting partition has bounded size, and each
+word has a representative among the disjoint complement pieces.
+A representative in an interval of the second kind is special.
+Consequently
+\[
+ \sum_{U\in\mathcal D} W(U)
+ \le W([0,T)\setminus B)+5\lgx3\,\big(mk_0+m(k_0+1)\tau T\big).
+\]
+Using \eqref{eq:union-parse}, first take \(T\to\infty\) with
+\(\tau\) fixed, then let \(\tau\downarrow0\). This gives
+\(E(B)\le\lgx x_0+G([0,T)\setminus B)+o(T)\), which proves
+both estimates since \(E(B)\ge6|B|\) and
+\(G([0,T)\setminus B)\le g(T-|B|)\).
+
+\emph{Reduction to a large initial state.}
+Suppose \eqref{eq:union-parse} fails by at least \(\epsilon T\)
+along a sequence with a fixed bound on the number of pieces.
+In particular \(\lgx x_0=O(T)\).
+Remove the first \(t=\lfloor\theta T\rfloor\) letters, where
+\(0<\theta<\min(1,\epsilon/16)\). If this splits a piece, split
+every occurrence of its word at the same offset before removal.
+The dictionary cost cannot increase by additivity of \(W\)
+and inheritance of the special property. For \(V=[t,T)\),
+\(X=x_t\), \(Y=x_T\), the loss in \(E\) is at most \(7t\)
+and \(\lambda^t x_0\le X\le 2^t x_0\).
+Thus a violation of at least \(\epsilon T/2\) remains for \(V\),
+using the original scale \(T\) and the new dictionary \(\mathcal D\).
+Pass to a subsequence fixing the pattern of word types and
+their special status.
+
+Write \(u_j=m_{[t,j)}\) for each partition boundary \(j\).
+The identity \(m_VY=X+c_V\) expands into
+\begin{equation}\label{eq:union-expand}
+ m_VY=X+
+ \sum_{\substack{[i,j)\ \mathrm{ordinary}}}u_i c_{[i,j)}
+ +\sum_{\substack{[i,j)\ \mathrm{special}}}
+       (u_i A_{[i,j)}-u_j A'_{[i,j)}).
+\end{equation}
+The first sum runs over occurrences of words in \(\mathcal D\).
+For each special word choose one pair in \eqref{eq:kernelcost-split}
+and use it at all occurrences. Every \(u_j\) is a positive
+\(\{2,3\}\)-unit at most one.
+
+\emph{Fixed rational forms.}
+All rational inputs just listed have logarithmic height \(O(T)\).
+By diagonal extraction every polynomial over \(\mathbb Q\) in these
+sequences is eventually zero or eventually nonzero. Also arrange
+that for every nonzero rational expression \(z\) the limits
+\[
+ w_v(z)=\lim T^{-1}\lgx |z|_v,\qquad
+ v\in S=\{\infty,2,3\},\qquad |p|_p=p^{-1},
+\]
+exist, as do the normalized costs \(E(V)/T,W(U)/T\) in the limit.
+Indeed there are countably many tests and each fixed expression
+has logarithmic height \(O(T)\) where defined. Identify sequences
+that agree eventually. Rational linear independence now persists
+on every further subsequence.
+
+For a fixed list \(\mathbf z\) of \(b\) independent such sequences,
+suppose a common multiplier \(D=2^{o(T)}\) in the positive integers
+makes all entries belong to \(\mathbb Z[1/6]\).
+For each \(v\in S\) choose a fixed basis of rational linear forms.
+Then
+\begin{equation}\label{eq:copy-nonnegative}
+ \sum_{v\in S}\sum_{i=1}^b w_v(L_{v,i}(\mathbf z))\ge0 .
+\end{equation}
+Otherwise the product of the corresponding absolute values is
+exponentially small, even after multiplication of \(\mathbf z\)
+by \(D\). Clearing powers of two and three preserves the product
+and dividing out a common integer factor cannot increase it.
+For the resulting primitive integral vector \(\mathbf p\),
+\(H(\mathbf p)=\prod_{v\in S}\|\mathbf p\|_v
+=\|\mathbf p\|_\infty\le 2^{CT}\) for a fixed \(C>0\).
+If the product is at most \(2^{-\kappa T}\), normalizing the
+forms by the local maximum norms gives at most
+\(H(\mathbf p)^{-b-\kappa/C}\).
+The Subspace Theorem \cite[(1.1)]{EF} gives a fixed rational
+dependence on a subsequence, a contradiction. For \(b=1\) the
+product formula suffices.
+
+Consider products of the \(u_j\), identifying two if their ratio
+is a fixed rational. Representatives of distinct classes are
+linearly independent over \(\mathbb Q\). Otherwise divide a
+shortest relation by one term to get a fixed linear form in
+independent units equal to one. Let \(M\) be the largest absolute
+exponent of two or three in these ratios. Then \(M\to\infty\),
+since bounded exponents on a subsequence would give constant
+ratios there. Some ratio has absolute value at least \(2^{M/2}\)
+at some place of \(S\), by the product formula. Fix that choice
+on a subsequence. In the coordinate forms replace its coordinate
+at that place by the form equal to one. The product is at most
+\(2^{-M/2}\), while the logarithmic heights are \(O(M)\).
+The preceding primitive-vector argument at scale \(M\) rules
+this out. Furthermore a rational linear combination with nonzero
+coefficients of distinct representatives has real weight equal
+to the largest real weight among them. If the weight were smaller,
+replacing one maximizing coordinate at infinity by the combination
+would contradict \eqref{eq:copy-nonnegative}, since every unit
+has total weight zero.
+
+\emph{Counting the contributions.}
+Let \(F_l\) be the set of classes of products of at most \(l\)
+of the \(u_j\), allowing repetitions and the empty product.
+The number of classes grows at most polynomially in \(l\), by
+counting exponent vectors. Thus \(|F_{l-1}|/|F_l|\to1\) along
+some sequence of integers \(l\to\infty\), since a bound strictly
+below one eventually would force exponential growth.
+Choose one representative \(f\) of each class consistently.
+
+For fixed \(l\ge1\), list the columns
+\[
+ fX,\qquad f c_U\ (U\in\mathcal D),\qquad
+ f A_U,\ f A'_U\ (U\ \mathrm{special}),\qquad [f]\in F_l .
+\]
+Omit zero columns. Select a rational basis greedily by increasing
+\(w_\infty\), giving the \(fX\) columns priority in ties.
+Every \(fX\) survives. In a dependence on earlier columns, move
+all the tied \(X\)-terms to one side and factor out \(X\).
+By the preceding maximum property their combination retains
+the original weight, whereas the opposite side has smaller weight.
+
+Use coordinate forms on the selected basis except at the place
+\(2\), where for \([f]\in F_{l-1}\) we replace the coordinate
+\(fX\) by the form evaluating to \(fm_VY\).
+Indeed in \eqref{eq:union-expand} each \(fu_j\) is a fixed rational
+multiple of a representative in \(F_l\). Each added column has
+weight at most \(w_\infty(f)\), strictly below \(w_\infty(fX)\)
+because \(w_\infty(X)\ge\theta\lgx\lambda>0\).
+It therefore expands in earlier basis columns with fixed rational
+coefficients. These simultaneous replacements are triangular
+with diagonal one.
+
+The product of the denominators of the finitely many \(A_U,A'_U\)
+is \(2^{o(T)}\), so \eqref{eq:copy-nonnegative} applies.
+Each column from these endpoints has total weight zero.
+For \(fc_U\) the total weight is at most \(\lim W(U)/T\),
+since \(0<c_U\le4\) and its denominator divides \(P_U\).
+The total for \(fX\) is at most \(w_\infty(X)\), with the upper
+bound reduced by \(\lim E(V)/T\) after replacement since \(Y\)
+is integral and \(v_2(m_V)=E(V)\).
+After division by \(|F_l|\) we obtain
+\[
+ 0\le \lim_{T\to\infty}
+ \frac{\lgx X+\sum_{U\in\mathcal D}W(U)
+       -(|F_{l-1}|/|F_l|)E(V)}{T}.
+\]
+Only now let \(l\) tend to infinity along the chosen sequence.
+This contradicts the remaining violation and proves
+\eqref{eq:union-parse}.
+\end{proof}
